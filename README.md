@@ -16,9 +16,13 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 
 #### [Applied AI evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform)
 
-[![Five pinned projects with 26, 24, 21, 14 and 8 checks](https://raw.githubusercontent.com/umairmoinuddin/applied-ai-evaluation-platform/main/results.png)](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json)
+**The retriever passed 16/16. Would I ship it?** I asked 12 new questions, including “Who approves annual leave?” The policy contained the answer. The assistant stayed silent.
 
-One command runs five offline suites. Open the report to see each assertion, the exact code revision and the next test.
+[![Twelve paired cases show where aliases recovered three answers and reranking added none](https://raw.githubusercontent.com/umairmoinuddin/applied-ai-evaluation-platform/main/challenge.png)](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/paired.json)
+
+**My recommendation was HOLD.** The reranker preserved all five required refusals but answered only four of seven answerable questions. A simpler alias lookup matched every decision. My next experiment targets the rule that rejects unfamiliar wording.
+
+[Read the evaluation](https://github.com/umairmoinuddin/applied-ai-evaluation-platform#the-release-decision) · [Inspect the 12 synthetic cases](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/challenge.json) · [Explore 93 regression checks across five projects](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json)
 
 #### Agents and Snowflake
 
