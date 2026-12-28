@@ -54,7 +54,7 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/umairmoinuddin/clinical-quality-audit"><strong>Clinical quality audit</strong></a><br><br>
-<a href="https://github.com/umairmoinuddin/clinical-quality-audit"><img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/clinical-records.jpg" width="100%" alt="Physician assistant entering data into an electronic health record"></a>
+<p align="center"><a href="https://github.com/umairmoinuddin/clinical-quality-audit"><img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/ward.jpg" width="50%" alt="Empty patient room at the NIH Clinical Research Center"></a></p>
 <p>One correction changes a denominator from 100 to 40. See how the SQL handles duplicate submissions and conflicting revisions.</p>
 </td>
 <td width="50%" valign="top">
