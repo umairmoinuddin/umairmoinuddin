@@ -98,6 +98,8 @@ I built these demos independently using synthetic examples and public research d
 
 [![Dispatch evidence and review queue for a simulated component incident](https://raw.githubusercontent.com/umairmoinuddin/enterprise-ontology-semantic-layer/main/dispatch/preview.png)](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
 
+**[Autoresearch experiment](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/research/program.md)** · A fast cache missed a factory correction. I rejected it and tested a version that rebuilds only when the physical links change. On a synthetic 128-rack replay, median compute time for 78 updates fell from **547 ms to 38 ms** with identical decisions.
+
 [Download the interactive replay](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/raw/refs/heads/main/dispatch.html) · [Inspect the MCP server](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/dispatch/server.py) · [Review failure tests](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/test_dispatch.py)
 
 | [Snowflake incident investigator](https://github.com/umairmoinuddin/snowflake-incident-investigator) | [Customer 360 voice support](https://github.com/umairmoinuddin/livekit-customer-360) |
