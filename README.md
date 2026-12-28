@@ -8,21 +8,23 @@ I help teams decide when an AI system can act, when it should ask for clarificat
 
 ## Enterprise AI work
 
+[Two architecture case studies with public verification examples](ARCHITECTURE.md)
+
 - **Sales assistant.** I designed identity propagation and territory filters so each rep could see only their accounts. I recommended expanding access in stages using questions from the field.
 - **Agent governance.** I led a review of tool permissions and worked with customer teams to separate permission to run an agent from permission to read the underlying records.
 - **Customer 360.** I designed a reconciliation test against Power BI. For the same rep, account and period, both systems must agree to the cent. The design and synthetic demo are complete. Production verification is pending.
 
 ## Three engineering decisions you can inspect
 
-These public experiments use synthetic examples, separate from customer systems.
+The public projects use synthetic examples and public research data, separate from customer systems.
 
 ### 1. When should an agent stop?
 
 [Run the live demo](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Model training](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/train_browser.py) · [Concurrency benchmark](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/FIELD.md)
 
-The browser model disagreed with the routing policy on **314 of 7,104** unseen combinations. Try **Recover**, then simulate a quality tool timeout. The agent withholds its recommendation when evidence disappears.
+The browser model disagreed with the routing policy on **314 of 7,104** unseen combinations. Select **Load reporting incident**, simulate a quality tool timeout and retry the same incident. The agent withholds its recommendation when evidence disappears.
 
-In a separate local Llama experiment, three concurrent workers verified the same number of proposals as a single worker and increased per-request latency. I’d keep the single worker on this setup.
+In a separate local Llama experiment, one and three workers each verified only 28 of 100 distinct incidents per run. Three workers more than doubled p95 latency. I’d keep the single worker on this setup.
 
 ### 2. Can perfect accuracy hide a failure?
 
@@ -40,13 +42,15 @@ A faulty component affects $1.04 million in simulated orders. Only $240,000 is s
 
 ## AI research and evaluation
 
+[Open-weight feature steering](https://github.com/umairmoinuddin/governed-text-to-sql/tree/main/open_weights) · [Kubernetes rollout and traces](https://github.com/umairmoinuddin/model-release-review/tree/main/canary) · [Independent retrieval benchmark](https://github.com/umairmoinuddin/scoped-rag-eval/blob/main/EXTERNAL.md)
+
 | Study | Finding |
 |---|---|
 | [Mechanistic interpretability and feature steering](https://github.com/umairmoinuddin/governed-text-to-sql) | A sparse feature shifted the intended score and changed up to 49 unrelated predictions. |
-| [LLM-as-a-Judge and human review](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/PANEL.md) | The local judge accepted all 50 incorrect proposals. Independent human ratings are pending. |
-| [Scoped retrieval](https://github.com/umairmoinuddin/scoped-rag-eval) | Aliases improved 54/120 to 85/120. Both methods withheld all 32 blocked requests. |
-| [Voice support](https://github.com/umairmoinuddin/livekit-customer-360) | All 20 local audio queues cleared on interruption. Receiver latency remains unmeasured. |
-| [Release review](https://github.com/umairmoinuddin/model-release-review) | A local canary rejected owner approval and rolled back after withdrawal. |
+| [LLM-as-a-Judge and human review](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/PANEL.md) | Two local models accepted all 50 incorrect proposals. Independent human ratings are pending. |
+| [Scoped retrieval](https://github.com/umairmoinuddin/scoped-rag-eval) | Both methods withheld 32/32 blocked requests. On the separate SciFact benchmark, BM25 beat word overlap by 17 percentage points at rank 10. |
+| [Voice support](https://github.com/umairmoinuddin/livekit-customer-360) | The sender queue cleared, yet a second LiveKit participant still received signal for 80 ms at p95 on loopback. |
+| [Release review](https://github.com/umairmoinuddin/model-release-review) | A Kubernetes gateway returned 503 during a forced outage. Restoring the previous image brought back the expected routing decision. |
 
 [14 research topics with code](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/CAPABILITIES.md) · [93 historical regression checks at pinned revisions](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json) · [SCALED architecture guide](https://github.com/umairmoinuddin/scaled-genai-architect)
 
