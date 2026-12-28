@@ -2,7 +2,7 @@
 
 **Principal Technical Architect at Snowflake · AI Forward Deployed Engineering**
 
-I’ve spent more than 20 years working with enterprise data. Today I help customers turn AI pilots into production systems. I built a sales assistant for **2,000+ field reps**, led a security review of **1,500+ agents** and designed a Customer 360 assistant that sales teams can check against Power BI.
+I’ve spent more than 20 years working with enterprise data. Today I help customers turn AI pilots into production systems. I built a sales assistant for **2,000+ field reps**, reviewed **1,500+ AI agents** and led the rollout of access controls for a customer. I also designed a Customer 360 assistant that sales teams can check against Power BI.
 
 [Customer work](#enterprise-ai-work) · [SCALED](#how-i-approach-gen-ai-deployment) · [Healthcare](#healthcare-and-model-evaluation) · [Agent projects](#selected-projects) · [Evaluation platform](#applied-ai-evaluation-platform)
 
@@ -23,13 +23,13 @@ I’ve spent more than 20 years working with enterprise data. Today I help custo
 
 <table>
 <tr><td width="100%">
-<img src="previews/work-access.svg" width="100%" alt="Security assessment delivered. Inventory agents, trace tool access, identify risks and prioritize fixes.">
-<h3>I showed a customer which access risks to fix first across 1,500+ AI agents</h3>
-<p>The agent inventory grew more than fivefold in under a week. Security teams needed to know whether employees could use an agent to read records they couldn’t open directly. I traced permissions from each user through the agent and its tools to the data.</p>
-<p><strong>I delivered a prioritized remediation plan</strong> and a reusable model for separating agent operations from access to business records.</p>
+<img src="previews/work-access.svg" width="100%" alt="AI agent access controls. Inventory agents, trace tool access, prioritize risks and implement controls.">
+<h3>I led a customer’s rollout of data access controls after reviewing 1,500+ AI agents</h3>
+<p>The customer’s agent inventory grew more than fivefold in under a week. Security teams needed to know whether employees could use an agent to read records they couldn’t open directly. I led a review of <strong>1,500+ agents</strong>, tracing each user’s access through the agent and its tools to the underlying data.</p>
+<p>I prioritized the risks and <strong>led the implementation with the customer’s teams</strong>. We separated permission to build or run an agent from permission to read the business records it could reach.</p>
 <details>
-<summary>How I reviewed permissions</summary>
-<p>I used OWASP and MITRE ATLAS to classify risks. I designed separate permissions for building agents, running them and reading the records their tools can reach.</p>
+<summary>How I prioritized fixes</summary>
+<p>I used OWASP and MITRE ATLAS to classify risks. I gave each team a prioritized remediation plan and a reusable access model for new agents.</p>
 </details>
 </td></tr>
 </table>
