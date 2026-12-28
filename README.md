@@ -4,7 +4,7 @@
 
 I’ve spent more than 20 years working with enterprise data. Today I help customers turn AI pilots into production systems. I built a sales assistant for **2,000+ field reps**, reviewed **1,500+ AI agents** and led the rollout of access controls for a customer. I also designed a Customer 360 assistant that sales teams can check against Power BI.
 
-[Customer work](#enterprise-ai-work) · [SCALED](#how-i-approach-gen-ai-deployment) · [Healthcare](#healthcare-and-model-evaluation) · [Agent projects](#selected-projects) · [Evaluation platform](#applied-ai-evaluation-platform)
+[Customer work](#enterprise-ai-work) · [SCALED](#how-i-approach-gen-ai-deployment) · [Healthcare](#healthcare-and-model-evaluation) · [AI agents](#selected-projects) · [Evaluation platform](#applied-ai-evaluation-platform)
 
 ## Enterprise AI work
 
@@ -88,7 +88,7 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to defi
 
 ## Selected projects
 
-These independent projects use synthetic examples or public research data. They contain no customer records.
+I built these demos independently using synthetic examples and public research data. They contain no customer records.
 
 ### [Enterprise Ontology & Semantic Layer for AI Agents](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
 
@@ -100,16 +100,14 @@ A $130 headset belonged to two categories. Counting both paths inflated equipmen
 
 [Replay both failures](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer#openai-agents-sdk-and-mcp) · [Inspect the MCP server](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/revenue_mcp.py)
 
-### Incident investigation and voice support
-
 | [Snowflake incident investigator](https://github.com/umairmoinuddin/snowflake-incident-investigator) | [Customer 360 voice support](https://github.com/umairmoinuddin/livekit-customer-360) |
 | --- | --- |
 | [![Snowflake incident investigator](previews/snowflake-incident-investigator.png)](https://github.com/umairmoinuddin/snowflake-incident-investigator) | [![Customer 360 voice support](previews/livekit-customer-360.png)](https://github.com/umairmoinuddin/livekit-customer-360) |
 | **Claude Agent SDK** · The source is three minutes old, but the report is 55 minutes old. Two tools help identify who should investigate. | **LiveKit** · A voice agent checks consent and delivery updates before speaking. Interrupt it to test whether an old answer keeps playing. |
 
-### More engineering projects
+### Reliability and governance
 
-| Project | Problem explored |
+| Repository | What it tests |
 | --- | --- |
 | [Governed text-to-SQL](https://github.com/umairmoinuddin/governed-text-to-sql) | When “revenue” could mean $320 gross or $290 net, ask before running SQL. |
 | [Spec-driven Snowflake development](https://github.com/umairmoinuddin/snowflake-spec-driven-development) | Test how a duplicate CRM reply changes which lead sales calls first. |
@@ -122,7 +120,7 @@ A $130 headset belonged to two categories. Counting both paths inflated equipmen
 
 **All 93 regression checks passed. I still recommended holding the retrieval release.**
 
-I built a runner that checks five projects at fixed commits. The retriever scored **16/16** on familiar questions but missed three answers on 12 new ones, including “Who approves annual leave?” A reranker changed zero decisions, so I chose to test the matching rule next.
+My evaluation runner tests five repositories at specific commits. The retriever scored **16/16** on familiar questions but missed three answers on 12 new ones, including “Who approves annual leave?” A reranker changed zero decisions, so I chose to test the matching rule next.
 
 [![Five regression suites and three retrieval decisions. New questions revealed three misses. One simulated disclosure triggered a separate hold.](https://raw.githubusercontent.com/umairmoinuddin/applied-ai-evaluation-platform/main/release-review.gif)](https://github.com/umairmoinuddin/applied-ai-evaluation-platform#the-release-decision)
 
