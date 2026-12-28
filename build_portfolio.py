@@ -63,7 +63,7 @@ labels = ['Enterprise AI','Leadership','Access controls','Demos','Healthcare','E
 navigation = ''.join(f'<a href="#{slug(sec.splitlines()[0])}">{label}</a>' for label,sec in zip(labels,sections))
 page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Umair Moinuddin · Applied AI Architecture</title><link rel="stylesheet" href="portfolio.css"></head>
+<title>Umair Moinuddin · Applied AI Architecture</title><link rel="stylesheet" href="portfolio.css?v=dark1"></head>
 <body><nav><a href="https://github.com/umairmoinuddin">UM / GitHub</a>{navigation}<a href="https://www.linkedin.com/in/moinuddinumair/">LinkedIn ↗</a></nav>
 {top}<main>{''.join(out)}</main><footer><a href="https://github.com/umairmoinuddin">GitHub profile</a> · <a href="#top">Back to top ↑</a></footer></body></html>"""
 page = page.replace('<body>', '<body id="top">')
