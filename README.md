@@ -1,45 +1,51 @@
-# Umair Moinuddin
+# Hi, I’m Umair Moinuddin 👋
 
 **Principal Technical Architect at Snowflake · AI Forward Deployed Engineering**
 
-I help enterprise teams decide which AI use cases to pursue, build the systems and test whether they’re ready for production. My work spans a sales assistant deployed to **2,000+ reps**, a security review of **1,500+ agents** and a Customer 360 design that sales teams can check against Power BI.
+I’ve spent more than 20 years working with enterprise data. Today I help customers turn AI pilots into production systems. I built a sales assistant for **2,000+ field reps**, led a security review of **1,500+ agents** and designed a Customer 360 assistant that sales teams can check against Power BI.
 
 [Customer work](#enterprise-ai-work) · [SCALED](#how-i-approach-gen-ai-deployment) · [Healthcare](#healthcare-and-model-evaluation) · [Agent projects](#selected-projects) · [Evaluation platform](#applied-ai-evaluation-platform)
 
 ## Enterprise AI work
 
-### I built a sales assistant that showed each rep only their own accounts
-
-Two reps could ask “What’s in my pipeline?” and each needed to see only their own accounts. I led the architecture and built the access controls. The customer rolled out the assistant to **2,000+ field reps**, with responses averaging **about one second** across roughly 32,000 production queries.
-
+<table>
+<tr><td width="100%">
+<img src="previews/work-sales.svg" width="100%" alt="Sales assistant in production. A rep asks about their pipeline. the system checks identity and filters accounts by territory before returning results.">
+<h3>I built a sales assistant that showed each rep only their own accounts</h3>
+<p>When two reps asked “What’s in my pipeline?” each needed an answer specific to their territory. I led the architecture and built the controls that passed each rep’s identity to Snowflake. Row access policies filtered the accounts by territory.</p>
+<p><strong>The customer rolled out the assistant to 2,000+ reps.</strong> Responses averaged about one second across roughly 32,000 production queries.</p>
 <details>
-<summary>How I tested readiness for rollout</summary>
-
-I passed each rep’s identity to Snowflake so row access policies could restrict the accounts behind every answer. I recommended a staged rollout and required a score above 85% on questions from the field before expanding access.
-
+<summary>How I decided when to expand access</summary>
+<p>The customer wanted to reach roughly 3,000 reps. I recommended a staged rollout and required the assistant to score above 85% on questions from the field before each expansion.</p>
 </details>
+</td></tr>
+</table>
 
-### I helped a customer prioritize data access risks across 1,500+ AI agents
-
-The customer’s agent inventory grew more than fivefold in under a week. I led a review of which records employees could reach through agents and gave security teams a **prioritized remediation plan** and a reusable access model.
-
+<table>
+<tr><td width="100%">
+<img src="previews/work-access.svg" width="100%" alt="Security assessment delivered. Inventory agents, trace tool access, identify risks and prioritize fixes.">
+<h3>I showed a customer which access risks to fix first across 1,500+ AI agents</h3>
+<p>The agent inventory grew more than fivefold in under a week. Security teams needed to know whether employees could use an agent to read records they couldn’t open directly. I traced permissions from each user through the agent and its tools to the data.</p>
+<p><strong>I delivered a prioritized remediation plan</strong> and a reusable model for separating agent operations from access to business records.</p>
 <details>
-<summary>How I traced permissions</summary>
-
-I followed each request from the user through the agent and its tools to the underlying data. I used OWASP and MITRE ATLAS to classify risks and designed separate permissions for building agents, operating them and reading business records.
-
+<summary>How I reviewed permissions</summary>
+<p>I used OWASP and MITRE ATLAS to classify risks. I designed separate permissions for building agents, running them and reading the records their tools can reach.</p>
 </details>
+</td></tr>
+</table>
 
-### I designed a way for sales teams to check AI answers against Power BI
-
-Of five proposed AI projects, only Customer 360 had a connected data source. I delivered an architecture and a synthetic demo with one launch test. For the same rep, account and period, **the assistant and Power BI must agree to the cent**. Production verification is pending.
-
+<table>
+<tr><td width="100%">
+<img src="previews/work-customer.svg" width="100%" alt="Customer 360 design and demo. Match accounts, define shared metrics and compare the assistant’s totals with Power BI.">
+<h3>I designed a way for sales teams to verify AI answers against Power BI</h3>
+<p>Only one of five AI proposals had a connected data source. I recommended Customer 360 because sales teams could check the assistant’s answers against a dashboard they already used.</p>
+<p><strong>I delivered the architecture and a synthetic demo kit.</strong> The launch test requires both systems to agree to the cent for the same rep, account and reporting period. Production verification is pending.</p>
 <details>
-<summary>How I made account totals comparable</summary>
-
-I designed account matching across source systems and a supervisor that routes questions to specialists. The assistant and Power BI use the same metric definitions and access rules so both calculate totals for the same accounts.
-
+<summary>How I made the totals comparable</summary>
+<p>I designed account matching across systems and a supervisor that routes questions to specialists. The assistant and Power BI share metric definitions and access rules so they calculate totals for the same accounts.</p>
 </details>
+</td></tr>
+</table>
 
 ## How I approach Gen AI deployment
 
