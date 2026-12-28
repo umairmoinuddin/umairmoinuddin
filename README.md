@@ -6,7 +6,9 @@ I’ve spent more than 20 years working with enterprise data. At Snowflake, I wo
 
 I help teams decide when an AI system can act, when it should ask for clarification and when to stop a rollout. My work spans enterprise data, agent integrations and model evaluation.
 
-[Enterprise AI at Work](#enterprise-ai-at-work) · [Interactive projects](#interactive-projects) · [Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [Healthcare gallery](#healthcare-research) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
+I advise executives on which AI projects to pursue and work alongside engineers to build them. I also mentor teams on troubleshooting and production readiness.
+
+[Enterprise AI at Work](#enterprise-ai-at-work) · [Interactive projects](#interactive-projects) · [Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [Healthcare gallery](#healthcare-research) · [Engineering leadership](#engineering-leadership) · [Education and certifications](#education-and-certifications) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
 
 ## Enterprise AI at Work
 
@@ -31,6 +33,48 @@ Could an employee use an agent to read a record they couldn’t open directly? I
 ![Match accounts, define shared metrics and compare assistant totals with Power BI.](https://raw.githubusercontent.com/umairmoinuddin/umairmoinuddin/main/previews/enterprise-customer.svg)
 
 A sales team needs to know whether it can trust a revenue total. I designed a reconciliation test against Power BI. For the same rep, account and period, both systems must agree to the cent. The design and synthetic demo are complete. Production verification is pending. If the totals differ, I’d check account matching, reporting periods and metric definitions before expanding access.
+
+## Engineering leadership
+
+### How I lead teams through delivery
+
+**Setting priorities at Snowflake.** When a customer wanted to expand access to a sales assistant, I recommended a staged rollout. I used questions from the field to define what the team should test before bringing on more users. [See how I evaluate rollout decisions](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/ARCHITECTURE.md).
+
+**Coordinating engineering teams at Costco Wholesale.** I brought application, infrastructure, security and data engineers together to plan the order of platform changes. I established architecture reviews so teams could weigh reliability, cost and delivery risk together, then reuse decisions across projects.
+
+**Mentoring engineers at Oracle.** I led investigations into performance and reliability incidents and worked with engineers on the fixes. I coached teams on how to isolate a bottleneck, test a change and assess readiness for production.
+
+### How I make decisions visible
+
+| Leadership question | Public example |
+|---|---|
+| Who owns the rollout decision when a check fails? | [Review a simulated access failure and assign the next test](https://umairmoinuddin.github.io/scaled-genai-architect/) |
+| When should a team reverse a release? | [Follow a forced outage through a Kubernetes rollback](https://github.com/umairmoinuddin/model-release-review/tree/main/canary) |
+
+These independent exercises illustrate how I approach engineering decisions. They use public examples and synthetic data.
+
+## Education and certifications
+
+<table>
+<tr>
+<td width="180" align="center"><a href="https://www.credly.com/badges/c20bc48a-0dc0-4628-a0f5-94de6efbfefe"><img src="https://raw.githubusercontent.com/umairmoinuddin/umairmoinuddin/main/previews/claude-architect.png" width="176" alt="Claude Certified Architect Professional badge"></a></td>
+<td><strong>Anthropic · Claude Certified Architect – Professional</strong><br>Issued November 2026 · <a href="https://www.credly.com/badges/c20bc48a-0dc0-4628-a0f5-94de6efbfefe">Verify on Credly</a></td>
+</tr>
+<tr>
+<td align="center"><a href="https://www.osmania.ac.in/"><img src="https://raw.githubusercontent.com/umairmoinuddin/umairmoinuddin/main/previews/osmania.png" width="72" alt="Osmania University emblem"></a></td>
+<td><strong>Osmania University</strong><br>Bachelor of Science in Computer Science and Engineering</td>
+</tr>
+<tr>
+<td align="center"><a href="https://www.hbs.edu/"><img src="https://raw.githubusercontent.com/umairmoinuddin/umairmoinuddin/main/previews/hbs.svg" width="130" alt="Harvard Business School logo"></a></td>
+<td><strong>Harvard Business School</strong><br>Executive Program in Leadership</td>
+</tr>
+<tr>
+<td align="center"><a href="https://www.cornell.edu/"><img src="https://raw.githubusercontent.com/umairmoinuddin/umairmoinuddin/main/previews/cornell.png" width="64" alt="Cornell University shield"></a></td>
+<td><strong>Cornell University</strong><br>Technology Leadership<br>Executive Leadership · Organizational Leadership (2024–2025)<br>Performance Leadership <em>(in progress)</em></td>
+</tr>
+</table>
+
+[Education on LinkedIn](https://www.linkedin.com/in/moinuddinumair/details/education/) · [Full certification history](https://www.linkedin.com/in/moinuddinumair/details/certifications/)
 
 ## Can an agent give the right answer and still violate access rules?
 
