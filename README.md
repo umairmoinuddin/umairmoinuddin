@@ -4,7 +4,33 @@
 
 I’ve spent more than 20 years working with enterprise data. Today I help customers turn AI pilots into production systems. I built a sales assistant for **2,000+ field reps**, reviewed **1,500+ AI agents** and led the rollout of access controls for a customer. I also designed a Customer 360 assistant that sales teams can check against Power BI.
 
-[Customer work](#enterprise-ai-work) · [SCALED](#how-i-approach-gen-ai-deployment) · [Healthcare](#healthcare-and-model-evaluation) · [AI agents](#selected-projects) · [Evaluation platform](#applied-ai-evaluation-platform)
+[Agent research](#agent-research-and-evaluation) · [Customer work](#enterprise-ai-work) · [SCALED](#how-i-approach-gen-ai-deployment) · [Healthcare](#healthcare-and-model-evaluation) · [AI agents](#selected-projects) · [Evaluation platform](#applied-ai-evaluation-platform)
+
+## Agent research and evaluation
+
+**A routing policy scored 91% while missing every upstream failure.** It passed 102 of 112 synthetic investigations. I gave rare outcomes more weight during training. Across three training seeds, it caught all 10 upstream failures and kept the other 102 decisions correct. The experiment used a simulator with explicit freshness rules. The next test is whether the policy generalizes to unfamiliar incidents.
+
+[Explore the evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/tree/research/agent-evaluation) · [Find code and evidence for 14 research topics](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/research/agent-evaluation/CAPABILITIES.md) · [Inspect the recorded results](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/research/agent-evaluation/research-results.json)
+
+I ran these experiments on synthetic data. Each link opens the project’s research branch.
+
+| Project | What I tested |
+| --- | --- |
+| [Applied AI evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/tree/research/agent-evaluation) | **Multi-agent concurrency** with the **OpenAI Agents SDK**. A [local trace](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/research/agent-evaluation/acceleration/worker-trace.jsonl) recorded nine tool calls and three concurrent workers. |
+| [Snowflake incident investigator](https://github.com/umairmoinuddin/snowflake-incident-investigator/tree/research/agent-evaluation) | **Tool-calling evaluation** and **LLM-as-a-Judge**. The judge rejected all six proposals, including the one the verifier accepted. I added a [blind human review workflow](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/human_review.py). |
+| [Governed text-to-SQL](https://github.com/umairmoinuddin/governed-text-to-sql/tree/research/agent-evaluation) | **Mechanistic interpretability** with a sparse autoencoder and attention head patching. Steering moved the score toward gross revenue without switching any of six net revenue predictions. |
+| [Enterprise policy retrieval](https://github.com/umairmoinuddin/scoped-rag-eval/tree/research/agent-evaluation) | **Prompt injection testing** and abstention. The retriever blocked two ambiguous answers and matched the accuracy of the combined system on all 16 cases. |
+| [Customer 360 voice support](https://github.com/umairmoinuddin/livekit-customer-360/tree/research/agent-evaluation) | **Agent tracing and observability** for voice support. In offline text tests, the learned router missed all three account scope cases. The existing policy handled all 24 requests correctly. |
+| [Model release review](https://github.com/umairmoinuddin/model-release-review/tree/research/agent-evaluation) | **Human-in-the-loop evaluation**. I tested whether a reviewer could approve their own work, reuse an approval after evidence changed or withdraw a decision. |
+
+### How I evaluate model updates and tool access
+
+- **[MCP and connector architecture](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/agent.py)**. The application sets the incident scope. The agent can read freshness and quality through two tools.
+- **[Deterministic and model-based graders](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/research_prompt.py)**. The graders agreed on five of six cases. An evaluator that always rejected every proposal would have scored just as well.
+- **[Reinforcement fine-tuning](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/research/agent-evaluation/acceleration/post_training.py)**. I used the SQL compiler to reward a small classifier for choosing the correct action.
+- **[Constitutional DPO and sparse autoencoders](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/research/agent-evaluation/acceleration/POST_TRAINING.md)**. I turned two access and clarification rules into 48 preference pairs. In a separate experiment, I tested how changing one internal feature affected unrelated decisions.
+- **[Autonomous AI research loops](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/research/agent-evaluation/acceleration/post-training.json)**. A bounded search used validation scores to reject an update that would have raised errors from 2 to 14 on 60 held-out questions.
+- **[Recursive self-improvement safeguards](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/research/agent-evaluation/acceleration/oversight.py)**. I simulated a 14-day training restriction and tested whether a worker could start training without approval.
 
 ## Enterprise AI work
 
@@ -102,19 +128,19 @@ I built these demos independently using synthetic examples and public research d
 
 [Download the interactive replay](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/raw/refs/heads/main/dispatch.html) · [Inspect the MCP server](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/dispatch/server.py) · [Review failure tests](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/test_dispatch.py)
 
-| [Snowflake incident investigator](https://github.com/umairmoinuddin/snowflake-incident-investigator) | [Customer 360 voice support](https://github.com/umairmoinuddin/livekit-customer-360) |
+| [Snowflake incident investigator](https://github.com/umairmoinuddin/snowflake-incident-investigator/tree/research/agent-evaluation) | [Customer 360 voice support](https://github.com/umairmoinuddin/livekit-customer-360/tree/research/agent-evaluation) |
 | --- | --- |
-| [![Snowflake incident investigator](previews/snowflake-incident-investigator.png)](https://github.com/umairmoinuddin/snowflake-incident-investigator) | [![Customer 360 voice support](previews/livekit-customer-360.png)](https://github.com/umairmoinuddin/livekit-customer-360) |
+| [![Snowflake incident investigator](previews/snowflake-incident-investigator.png)](https://github.com/umairmoinuddin/snowflake-incident-investigator/tree/research/agent-evaluation) | [![Customer 360 voice support](previews/livekit-customer-360.png)](https://github.com/umairmoinuddin/livekit-customer-360/tree/research/agent-evaluation) |
 | **Claude Agent SDK** · The source is three minutes old, but the report is 55 minutes old. Two tools help identify who should investigate. | **LiveKit** · A voice agent checks consent and delivery updates before speaking. Interrupt it to test whether an old answer keeps playing. |
 
 ### Reliability and governance
 
 | Repository | What it tests |
 | --- | --- |
-| [Governed text-to-SQL](https://github.com/umairmoinuddin/governed-text-to-sql) | When “revenue” could mean $320 gross or $290 net, ask before running SQL. |
+| [Governed text-to-SQL](https://github.com/umairmoinuddin/governed-text-to-sql/tree/research/agent-evaluation) | When “revenue” could mean $320 gross or $290 net, ask before running SQL. |
 | [Spec-driven Snowflake development](https://github.com/umairmoinuddin/snowflake-spec-driven-development) | Test how a duplicate CRM reply changes which lead sales calls first. |
-| [Enterprise policy retrieval](https://github.com/umairmoinuddin/scoped-rag-eval) | Recover three missed answers while preserving all seven required refusals. |
-| [Model release review](https://github.com/umairmoinuddin/model-release-review) | Block a rollout after one simulated disclosure despite 15 correct decisions out of 16. |
+| [Enterprise policy retrieval](https://github.com/umairmoinuddin/scoped-rag-eval/tree/research/agent-evaluation) | Recover three missed answers while preserving all seven required refusals. |
+| [Model release review](https://github.com/umairmoinuddin/model-release-review/tree/research/agent-evaluation) | Block a rollout after one simulated disclosure despite 15 correct decisions out of 16. |
 | [Cold-chain incident replay](https://github.com/umairmoinuddin/cold-chain-replay) | [Replay the correction](https://github.com/umairmoinuddin/cold-chain-replay/raw/refs/heads/main/walkthrough.html) behind 1,980 incorrect review reasons in 5,040 arrival orders. |
 | [Voice turn lab](https://github.com/umairmoinuddin/voice-turn-lab) | Stop stale audio when a caller interrupts and changes the question. |
 
