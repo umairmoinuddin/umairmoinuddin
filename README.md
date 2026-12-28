@@ -1,157 +1,55 @@
-# Hi, I’m Umair Moinuddin 👋
+# Umair Moinuddin
 
-**Principal Technical Architect at Snowflake · AI Forward Deployed Engineering**
+**Principal Technical Architect at Snowflake · Applied AI Architecture & Forward Deployed Engineering**
 
-I’ve spent more than 20 years working with enterprise data. Today I help customers turn AI pilots into production systems. I built a sales assistant for **2,000+ field reps**, reviewed **1,500+ AI agents** and led the rollout of access controls for a customer. I also designed a Customer 360 assistant that sales teams can check against Power BI.
+I help teams decide when an AI system can act, when it should ask for clarification and when to stop a rollout. My work spans enterprise data, agent integrations and model evaluation.
 
-[Agent research](#agent-research-and-evaluation) · [Customer work](#enterprise-ai-work) · [SCALED](#how-i-approach-gen-ai-deployment) · [Healthcare](#healthcare-and-model-evaluation) · [AI agents](#selected-projects) · [Evaluation platform](#applied-ai-evaluation-platform)
-
-## Agent research and evaluation
-
-**A routing policy scored 91% while missing every upstream failure.** It passed 102 of 112 synthetic investigations. I gave rare outcomes more weight during training. Across three training seeds, it caught all 10 upstream failures and kept the other 102 decisions correct. The experiment used a simulator with explicit freshness rules. A [five-flag lookup](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/evidence.py) also scored 112/112. I’d keep the simpler rule until a model proves useful on unfamiliar incidents.
-
-[Explore the evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [Find code and evidence for 14 research topics](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/CAPABILITIES.md) · [Inspect the recorded results](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/research-results.json)
-
-I built these public examples independently with synthetic data. They demonstrate how I test design decisions while keeping customer code and data private.
-
-| Project | What I tested |
-| --- | --- |
-| [Applied AI evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) | **Multi-agent concurrency** with the **OpenAI Agents SDK**. A [local trace](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/acceleration/worker-trace.jsonl) recorded nine tool calls and three concurrent workers. |
-| [Snowflake incident investigator](https://github.com/umairmoinuddin/snowflake-incident-investigator) | **Tool-calling evaluation** and **LLM-as-a-Judge**. The judge rejected all six proposals, including the one the verifier accepted. I added a [blind human review workflow](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/human_review.py). |
-| [Governed text-to-SQL](https://github.com/umairmoinuddin/governed-text-to-sql) | **Mechanistic interpretability** with a sparse autoencoder and attention head patching. Steering moved the score toward gross revenue without switching any of six net revenue predictions. |
-| [Enterprise policy retrieval](https://github.com/umairmoinuddin/scoped-rag-eval) | **Prompt injection testing** and abstention. The retriever blocked two ambiguous answers and matched the accuracy of the combined system on all 16 cases. |
-| [Customer 360 voice support](https://github.com/umairmoinuddin/livekit-customer-360) | **Agent tracing and observability** for voice support. In offline text tests, the learned router missed all three account scope cases. The existing policy handled all 24 requests correctly. |
-| [Model release review](https://github.com/umairmoinuddin/model-release-review) | **Human-in-the-loop evaluation**. I tested whether a reviewer could approve their own work, reuse an approval after evidence changed or withdraw a decision. |
-
-### How I evaluate model updates and tool access
-
-- **[MCP and connector architecture](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/agent.py)**. The application sets the incident scope. The agent can read freshness and quality through two tools.
-- **[Deterministic and model-based graders](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/research_prompt.py)**. The graders agreed on five of six cases. An evaluator that always rejected every proposal would have scored just as well.
-- **[Reinforcement fine-tuning](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/acceleration/post_training.py)**. I used the SQL compiler to reward a small classifier for choosing the correct action.
-- **[Constitutional DPO and sparse autoencoders](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/acceleration/POST_TRAINING.md)**. I turned two access and clarification rules into 48 preference pairs. In a separate experiment, I tested how changing one internal feature affected unrelated decisions.
-- **[Autonomous AI research loops](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/acceleration/post-training.json)**. A bounded search used validation scores to reject an update that would have raised errors from 2 to 14 on 60 held-out questions.
-- **[Recursive self-improvement safeguards](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/acceleration/oversight.py)**. I simulated a 14-day training restriction and tested whether a worker could start training without approval.
+[Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
 
 ## Enterprise AI work
 
-<table>
-<tr><td width="100%">
-<img src="previews/work-sales.svg" width="100%" alt="Sales assistant in production. A rep asks about their pipeline. the system checks identity and filters accounts by territory before returning results.">
-<h3>I built a sales assistant that showed each rep only their own accounts</h3>
-<p>When two reps asked “What’s in my pipeline?” each needed an answer specific to their territory. I led the architecture and built the controls that passed each rep’s identity to Snowflake. Row access policies filtered the accounts by territory.</p>
-<p><strong>The customer rolled out the assistant to 2,000+ reps.</strong> Responses averaged about one second across roughly 32,000 production queries.</p>
-<details>
-<summary>How I decided when to expand access</summary>
-<p>The customer wanted to reach roughly 3,000 reps. I recommended a staged rollout and required the assistant to score above 85% on questions from the field before each expansion.</p>
-</details>
-</td></tr>
-</table>
+- **Sales assistant.** I designed identity propagation and territory filters so each rep could see only their accounts. I recommended expanding access in stages using questions from the field.
+- **Agent governance.** I led a review of tool permissions and worked with customer teams to separate permission to run an agent from permission to read the underlying records.
+- **Customer 360.** I designed a reconciliation test against Power BI. For the same rep, account and period, both systems must agree to the cent. The design and synthetic demo are complete. Production verification is pending.
 
-<table>
-<tr><td width="100%">
-<img src="previews/work-access.svg" width="100%" alt="AI agent access controls. Inventory agents, trace tool access, prioritize risks and implement controls.">
-<h3>I led a customer’s rollout of data access controls after reviewing 1,500+ AI agents</h3>
-<p>The customer’s agent inventory grew more than fivefold in under a week. Security teams needed to know whether employees could use an agent to read records they couldn’t open directly. I led a review of <strong>1,500+ agents</strong>, tracing each user’s access through the agent and its tools to the underlying data.</p>
-<p>I prioritized the risks and <strong>led the implementation with the customer’s teams</strong>. We separated permission to build or run an agent from permission to read the business records it could reach.</p>
-<details>
-<summary>How I prioritized fixes</summary>
-<p>I used OWASP and MITRE ATLAS to classify risks. I gave each team a prioritized remediation plan and a reusable access model for new agents.</p>
-</details>
-</td></tr>
-</table>
+## Three engineering decisions you can inspect
 
-<table>
-<tr><td width="100%">
-<img src="previews/work-customer.svg" width="100%" alt="Customer 360 design and demo. Match accounts, define shared metrics and compare the assistant’s totals with Power BI.">
-<h3>I designed a way for sales teams to verify AI answers against Power BI</h3>
-<p>Only one of five AI proposals had a connected data source. I recommended Customer 360 because sales teams could check the assistant’s answers against a dashboard they already used.</p>
-<p><strong>I delivered the architecture and a synthetic demo kit.</strong> The launch test requires both systems to agree to the cent for the same rep, account and reporting period. Production verification is pending.</p>
-<details>
-<summary>How I made the totals comparable</summary>
-<p>I designed account matching across systems and a supervisor that routes questions to specialists. The assistant and Power BI share metric definitions and access rules so they calculate totals for the same accounts.</p>
-</details>
-</td></tr>
-</table>
+These public experiments use synthetic examples, separate from customer systems.
 
-## How I approach Gen AI deployment
+### 1. When should an agent stop?
 
-I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to define what an assistant can do, where it gets evidence and which failures should stop a rollout.
+[Run the live demo](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Model training](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/train_browser.py) · [Concurrency benchmark](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/FIELD.md)
 
-[![SCALED architecture blueprint showing Scope, Connect, Align, Latency, Evaluate and Deploy](previews/scaled.png)](https://github.com/umairmoinuddin/scaled-genai-architect)
+The browser model disagreed with the routing policy on **314 of 7,104** unseen combinations. Try **Recover**, then simulate a quality tool timeout. The agent withholds its recommendation when evidence disappears.
 
-[Architecture skill](https://github.com/umairmoinuddin/scaled-genai-architect/tree/main/skills/scaled-architect) · [Slide deck](https://github.com/umairmoinuddin/scaled-genai-architect/tree/main/slides) · [OWASP review](https://github.com/umairmoinuddin/scaled-genai-architect/blob/main/skills/scaled-architect/references/threats.md)
+In a separate local Llama experiment, three concurrent workers verified the same number of proposals as a single worker and increased per-request latency. I’d keep the single worker on this setup.
 
-## Healthcare and model evaluation
+### 2. Can perfect accuracy hide a failure?
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/umairmoinuddin/medical-imaging-inference-benchmark"><strong>Medical imaging inference benchmark</strong></a><br><br>
-<p align="center"><a href="https://github.com/umairmoinuddin/medical-imaging-inference-benchmark"><img src="previews/medical-imaging-inference-benchmark.png" width="100%" alt="Medical imaging inference benchmark"></a></p>
-<p>The same chest X-ray model scored <strong>0.960 AUROC</strong> internally and <strong>0.571</strong> on an external dataset.</p>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/umairmoinuddin/imaging-model-tradeoffs"><strong>Imaging model trade-offs</strong></a><br><br>
-<p align="center"><a href="https://github.com/umairmoinuddin/imaging-model-tradeoffs"><img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/pneumoniamnist-test-0.png" width="48%" alt="PneumoniaMNIST chest radiograph"> <img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/breastmnist-test-0.png" width="48%" alt="BreastMNIST ultrasound"></a></p>
-<p>Compare <strong>4,000 CPU measurements</strong> across eight model and dataset combinations to see which fit a latency target.</p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/umairmoinuddin/clinical-quality-audit"><strong>Clinical quality audit</strong></a><br><br>
-<p align="center"><a href="https://github.com/umairmoinuddin/clinical-quality-audit"><img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/ward.jpg" width="40%" alt="Empty patient room at the NIH Clinical Research Center"></a></p>
-<p>A correction changes the eligible count from 100 to 40. SQL catches duplicates and recalculates the readmission rate from <strong>8% to 20%</strong>.</p>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/umairmoinuddin/medical-device-replay"><strong>Medical device replay</strong></a><br><br>
-<p align="center"><a href="https://github.com/umairmoinuddin/medical-device-replay"><img src="https://raw.githubusercontent.com/umairmoinuddin/medical-device-replay/main/hospital-monitor.jpg" width="80%" alt="Hospital bedside monitor photographed by Tony Webster"></a></p>
-<p>At second 36, the dashboard went back in time. I replayed <strong>five deliveries</strong> to identify four unique events and recover the latest reading.</p>
-</td>
-</tr>
-</table>
+[Incident investigator](https://github.com/umairmoinuddin/snowflake-incident-investigator) · [112-case results](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/evidence.json) · [Family holdouts](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/transfer.json)
 
-*For research only. [Image credits and licenses](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/IMAGE-CREDITS.md)*
+A learned policy missed every upstream delay. Reweighting recovered all ten, but a lookup table also scored 112/112. When I removed the entire upstream class before training, the policy scored **0/10 across three seeds**. I’d keep deterministic verification.
 
-## Selected projects
+### 3. Which shipments can still be stopped?
 
-I built these demos independently using synthetic examples and public research data. They contain no customer records.
+[Enterprise ontology and MCP tools](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer) · [Download the replay](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/raw/refs/heads/main/dispatch.html)
 
-### [Enterprise Ontology & Semantic Layer for AI Agents](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
+A faulty component affects $1.04 million in simulated orders. Only $240,000 is still staged. If a truck leaves while the agent is answering, it withholds the outdated recommendation.
 
-**OpenAI Agents SDK · MCP · RDF · SQL**
+[![Simulated dispatch monitor showing affected orders and the review queue](https://raw.githubusercontent.com/umairmoinuddin/enterprise-ontology-semantic-layer/main/dispatch/preview.png)](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
 
-**Eleven minutes before dispatch, a supplier flags a faulty lot. Which shipments can still be stopped?** I built a live event monitor that follows power modules through server racks to orders and warehouse scans. In the synthetic replay, **$1.04 million** in orders are affected, but only **$240,000** is still staged. The agent withholds its recommendation if a truck leaves while it is answering.
+## AI research and evaluation
 
-[![Dispatch evidence and review queue for a simulated component incident](https://raw.githubusercontent.com/umairmoinuddin/enterprise-ontology-semantic-layer/main/dispatch/preview.png)](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
+| Study | Finding |
+|---|---|
+| [Mechanistic interpretability and feature steering](https://github.com/umairmoinuddin/governed-text-to-sql) | A sparse feature shifted the intended score and changed up to 49 unrelated predictions. |
+| [LLM-as-a-Judge and human review](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/PANEL.md) | The local judge accepted all 50 incorrect proposals. Independent human ratings are pending. |
+| [Scoped retrieval](https://github.com/umairmoinuddin/scoped-rag-eval) | Aliases improved 54/120 to 85/120. Both methods withheld all 32 blocked requests. |
+| [Voice support](https://github.com/umairmoinuddin/livekit-customer-360) | All 20 local audio queues cleared on interruption. Receiver latency remains unmeasured. |
+| [Release review](https://github.com/umairmoinuddin/model-release-review) | A local canary rejected owner approval and rolled back after withdrawal. |
 
-**[Autoresearch experiment](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/research/program.md)** · A fast cache missed a factory correction. I rejected it and tested a version that rebuilds only when the physical links change. On a synthetic 128-rack replay, median compute time for 78 updates fell from **547 ms to 38 ms** with identical decisions.
+[14 research topics with code](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/CAPABILITIES.md) · [93 historical regression checks at pinned revisions](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json) · [SCALED architecture guide](https://github.com/umairmoinuddin/scaled-genai-architect)
 
-[Download the interactive replay](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/raw/refs/heads/main/dispatch.html) · [Inspect the MCP server](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/dispatch/server.py) · [Review failure tests](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/test_dispatch.py)
+## Healthcare research
 
-| [Snowflake incident investigator](https://github.com/umairmoinuddin/snowflake-incident-investigator) | [Customer 360 voice support](https://github.com/umairmoinuddin/livekit-customer-360) |
-| --- | --- |
-| [![Snowflake incident investigator](previews/snowflake-incident-investigator.png)](https://github.com/umairmoinuddin/snowflake-incident-investigator) | [![Customer 360 voice support](previews/livekit-customer-360.png)](https://github.com/umairmoinuddin/livekit-customer-360) |
-| **Claude Agent SDK** · The source is three minutes old, but the report is 55 minutes old. Two tools help identify who should investigate. | **LiveKit** · A voice agent checks consent and delivery updates before speaking. Interrupt it to test whether an old answer keeps playing. |
-
-### Reliability and governance
-
-| Repository | What it tests |
-| --- | --- |
-| [Governed text-to-SQL](https://github.com/umairmoinuddin/governed-text-to-sql) | When “revenue” could mean $320 gross or $290 net, ask before running SQL. |
-| [Spec-driven Snowflake development](https://github.com/umairmoinuddin/snowflake-spec-driven-development) | Test how a duplicate CRM reply changes which lead sales calls first. |
-| [Enterprise policy retrieval](https://github.com/umairmoinuddin/scoped-rag-eval) | Recover three missed answers while preserving all seven required refusals. |
-| [Model release review](https://github.com/umairmoinuddin/model-release-review) | Block a rollout after one simulated disclosure despite 15 correct decisions out of 16. |
-| [Cold-chain incident replay](https://github.com/umairmoinuddin/cold-chain-replay) | [Replay the correction](https://github.com/umairmoinuddin/cold-chain-replay/raw/refs/heads/main/walkthrough.html) behind 1,980 incorrect review reasons in 5,040 arrival orders. |
-| [Voice turn lab](https://github.com/umairmoinuddin/voice-turn-lab) | Stop stale audio when a caller interrupts and changes the question. |
-
-## [Applied AI evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform)
-
-**All 93 regression checks passed. I still recommended holding the retrieval release.**
-
-My evaluation runner tests five repositories at specific commits. The retriever scored **16/16** on familiar questions but missed three answers on 12 new ones, including “Who approves annual leave?” A reranker changed zero decisions, so I chose to test the matching rule next.
-
-[![Five regression suites and three retrieval decisions. New questions revealed three misses. One simulated disclosure triggered a separate hold.](https://raw.githubusercontent.com/umairmoinuddin/applied-ai-evaluation-platform/main/release-review.gif)](https://github.com/umairmoinuddin/applied-ai-evaluation-platform#the-release-decision)
-
-A simulated disclosure exposed a second problem. **15/16 cleared the 90% threshold**, even though one answer disclosed restricted information. I evaluate required refusals separately so a high score cannot hide a disclosure.
-
-[Download the interactive review](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/raw/refs/heads/main/review.html) · [Compare the three strategies](https://github.com/umairmoinuddin/applied-ai-evaluation-platform#the-release-decision) · [Inspect all 93 offline checks](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json)
+[Imaging benchmark](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) · [Inference trade-offs](https://github.com/umairmoinuddin/imaging-model-tradeoffs) · [Clinical quality audit](https://github.com/umairmoinuddin/clinical-quality-audit) · [Device event replay](https://github.com/umairmoinuddin/medical-device-replay)
