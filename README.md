@@ -1,8 +1,33 @@
 ## Hi, I’m Umair Moinuddin 👋
 
-I work on **applied AI architecture** for enterprise teams. I’m interested in the decisions that determine whether an assistant can be trusted with a real workflow. Which records can it read? When should it withhold an answer? What happens when new evidence arrives?
+I’m a **Principal Technical Architect at Snowflake** with more than 20 years in enterprise data. I help teams take AI assistants from pilot to production.
+
+I co-built a sales assistant that went live for **2,000+ field reps**, led a security assessment covering **1,500+ AI agents**, and designed a Customer 360 assistant that shares metric definitions with Power BI. [Read the three project stories](#enterprise-ai-work).
 
 `Applied AI architecture` · `Forward-deployed engineering` · `Snowflake` · `Evaluation and governance`
+
+### Enterprise AI work
+
+#### Scaling a sales assistant to 2,000+ field reps
+
+**Situation** — A small pilot answered sales questions, but a wider rollout meant every rep needed answers limited to their territory.<br>
+**Task** — I needed to show that the team could expand access while keeping responses fast and traceable.<br>
+**Action** — I co-built the assistant, carried each rep’s identity into Snowflake and enforced territory access on the underlying tables. I made access tests and answer quality part of each rollout decision.<br>
+**Result** — The assistant went live for more than 2,000 reps. Response time averaged about one second across roughly 32,000 production queries.
+
+#### Reviewing access across 1,500+ AI agents
+
+**Situation** — Agent creation was outpacing individual security reviews.<br>
+**Task** — I needed a consistent way to determine which data and tools each agent could reach.<br>
+**Action** — I traced access from the user through each agent and its tools to the data. I used OWASP and MITRE ATLAS to organize the review and separated permissions for building, running and monitoring agents.<br>
+**Result** — I assessed more than 1,500 agents and delivered a reusable access model and prioritized remediation plan.
+
+#### Designing a Customer 360 assistant that sales teams could check
+
+**Situation** — Five AI use cases were competing for investment. Only one had a connected data source.<br>
+**Task** — I needed to choose a starting point and give sales teams a way to check the assistant’s answers against their dashboard.<br>
+**Action** — I started with account identity, designed a supervisor that routes questions to specialists and put the assistant and Power BI on one semantic view with shared access rules.<br>
+**Result** — I delivered a reusable design and a synthetic demo kit. Before launch, the assistant must match the dashboard to the cent for the same account and reporting period.
 
 ### How I approach Gen AI deployment
 
@@ -44,6 +69,12 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 *Research only. The radiographs and ultrasound enlarge test image 0 from PneumoniaMNIST and BreastMNIST. [Yang et al. and original data credits](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [NIH patient room](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg) by Diane A. Reid, NCI, public domain. The audit uses fictional counts. The bedside monitor is an AI-generated illustration.*
 
 ### Selected projects
+
+#### [Enterprise Ontology & Semantic Layer for AI Agents](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
+
+**How did an equipment subtotal reach $350 when total net revenue was $290?** One headset qualified through two category paths. I kept both paths for audit and counted the order once. The corrected subtotal was **$220**. The ontology and a recursive SQL baseline agreed on all 14 synthetic cases.
+
+[![How two classification paths can double count one order](https://raw.githubusercontent.com/umairmoinuddin/enterprise-ontology-semantic-layer/main/revenue.gif)](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
 
 #### Agents and Snowflake
 
