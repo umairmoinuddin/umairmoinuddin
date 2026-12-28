@@ -92,13 +92,13 @@ I built these demos independently using synthetic examples and public research d
 
 ### [Enterprise Ontology & Semantic Layer for AI Agents](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
 
-**OpenAI Agents SDK · MCP · SQL**
+**OpenAI Agents SDK · MCP · RDF · SQL**
 
-A $130 headset belonged to two categories. Counting both paths inflated equipment revenue from **$220 to $350**, more than the business earned in total. I built an MCP server with two ways to calculate revenue. The SDK guardrail blocks the inflated amount and even the correct answer if the agent skips verification.
+**Eleven minutes before dispatch, a supplier flags a faulty lot. Which shipments can still be stopped?** I built a live event monitor that follows power modules through server racks to orders and warehouse scans. In the synthetic replay, **$1.04 million** in orders are affected, but only **$240,000** is still staged. The agent withholds its recommendation if a truck leaves while it is answering.
 
-[![How two classification paths can double count one order](https://raw.githubusercontent.com/umairmoinuddin/enterprise-ontology-semantic-layer/main/revenue.gif)](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
+[![Dispatch evidence and review queue for a simulated component incident](https://raw.githubusercontent.com/umairmoinuddin/enterprise-ontology-semantic-layer/main/dispatch/preview.png)](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
 
-[Replay both failures](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer#openai-agents-sdk-and-mcp) · [Inspect the MCP server](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/revenue_mcp.py)
+[Download the interactive replay](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/raw/refs/heads/main/dispatch.html) · [Inspect the MCP server](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/dispatch/server.py) · [Review failure tests](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/test_dispatch.py)
 
 | [Snowflake incident investigator](https://github.com/umairmoinuddin/snowflake-incident-investigator) | [Customer 360 voice support](https://github.com/umairmoinuddin/livekit-customer-360) |
 | --- | --- |
