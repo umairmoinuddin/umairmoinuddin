@@ -69,7 +69,7 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 
 #### [Enterprise Ontology & Semantic Layer for AI Agents](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
 
-**How did an equipment subtotal reach $350 when total net revenue was $290?** One headset qualified through two category paths. I kept both paths for audit and counted the order once. The corrected subtotal was **$220**. The ontology and a recursive SQL baseline agreed on all 14 synthetic cases.
+**Would you publish a $350 equipment subtotal when the entire business earned $290?** In this synthetic case, a $130 headset counted twice. I built an [MCP server](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/blob/main/revenue_mcp.py) that exposes both the ontology calculation and a recursive SQL check. My [OpenAI Agents SDK guardrail](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer#openai-agents-sdk-and-mcp) blocks the $350 answer. It also blocks the correct **$220** if the agent skips verification. You can replay both failures without an API key.
 
 [![How two classification paths can double count one order](https://raw.githubusercontent.com/umairmoinuddin/enterprise-ontology-semantic-layer/main/revenue.gif)](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
 
