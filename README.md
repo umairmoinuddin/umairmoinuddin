@@ -8,25 +8,25 @@ I co-built a sales assistant that went live for **2,000+ field reps**, led a sec
 
 ### Enterprise AI work
 
-#### How I helped a customer scale its AI sales assistant to 2,000+ reps
+#### I gave 2,000+ sales reps AI answers limited to their own territory
 
-The customer wanted to expand a pilot from a handful of sales reps to roughly 3,000 people. Before rollout, I had to solve a practical access problem. **If two reps ask “What’s in my pipeline?”, each should see only the accounts in their territory.**
+A customer wanted to expand a small pilot to roughly 3,000 reps. When two reps asked “What’s in my pipeline?” the assistant had to give each one an answer limited to their own territory.
 
-I co-built the assistant so each request carried the rep’s identity into Snowflake, where row access policies enforced territory boundaries. I recommended a staged rollout and required the assistant to score above 85% on questions from the field before expanding access.
+I led the architecture and co-built the assistant. I passed each rep’s identity to Snowflake so row access policies could restrict the accounts behind every answer. Before each rollout stage, I required a score above 85% on questions from the field.
 
-The customer rolled out the assistant to **2,000+ reps**. Responses averaged **about one second** across roughly 32,000 production queries.
+The customer launched the assistant for **2,000+ reps**. Responses averaged **about one second** across roughly 32,000 production queries.
 
-#### Who can read the data when an agent calls a tool?
+#### I showed a customer which data access risks to fix first across 1,500+ AI agents
 
-The agent inventory grew more than fivefold in under a week. I wanted to know whether an employee could ask an agent for a record they couldn’t open directly.
+The customer’s agent inventory grew more than fivefold in under a week. Security teams needed to know whether employees could use an agent to read records they couldn’t open directly.
 
-I led a review of **1,500+ agents**, tracing requests from user to agent to tool to data. I mapped those paths to OWASP and MITRE ATLAS and prioritized data access risks. I designed separate roles so that operating an agent would never, by itself, grant access to the business records it reads. I delivered that access model and a prioritized remediation plan for the teams responsible for each control.
+I led the review of **1,500+ agents**, tracing requests from each user through the agent and its tools to the underlying data. I used OWASP and MITRE ATLAS to classify risks and gave the teams a **prioritized remediation plan**. I also designed an access model that separates permission to build or run an agent from permission to read business records.
 
-#### Which of five AI proposals could sales verify against Power BI?
+#### I designed a way for sales teams to verify AI-generated account totals against Power BI
 
-Of five proposed use cases, only Customer 360 had a connected source. I chose it first and set a launch test the sales team could run themselves. **For the same account, user and period, does the assistant’s answer match Power BI to the cent?**
+A customer had five AI proposals and only one connected data source. I recommended starting with Customer 360 because sales teams could check the assistant’s numbers against a dashboard they already used.
 
-I designed the account matching step first. Then I designed a supervisor to route questions to specialists, with the assistant and Power BI reading the same metric definitions under the same access rules. I delivered the architecture and a synthetic demo kit. Production reconciliation remains a launch requirement.
+I designed the assistant to match account identities across systems, route questions to specialists and use the same metric definitions and access rules as Power BI. I delivered the architecture and a synthetic demo kit with a concrete launch test. **For the same rep, account and reporting period, the totals must match to the cent.** Production verification is still pending.
 
 ### How I approach Gen AI deployment
 
