@@ -4,7 +4,7 @@ I work on **applied AI architecture** for enterprise teams. I’m interested in 
 
 `Applied AI architecture` · `Forward-deployed engineering` · `Snowflake` · `Evaluation and governance`
 
-### How I approach a deployment
+### How I approach Gen AI deployment
 
 I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to organize six design decisions across the life of a GenAI application. The diagram traces a request from the client to the response, then shows how the team decides whether to expand or roll back a release.
 
