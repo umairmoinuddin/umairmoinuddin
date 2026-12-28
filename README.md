@@ -4,7 +4,7 @@
 
 I help teams decide when an AI system can act, when it should ask for clarification and when to stop a rollout. My work spans enterprise data, agent integrations and model evaluation.
 
-[Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
+[Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [Healthcare gallery](#healthcare-research) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
 
 ## Can an agent give the right answer and still violate access rules?
 
@@ -14,14 +14,51 @@ I help teams decide when an AI system can act, when it should ask for clarificat
 
 In this synthetic fleet, the agent refused to share a record its tool had already read. I changed the cache to respect access boundaries and tested the same requests again. The patch passed all 15,360 traces. I’d still hold the release because a separate retrieval challenge passed only 9 of 12 cases.
 
-## Two decisions to try in your browser
+## Interactive projects
 
 | When should an agent reuse memory? | Which shipments can still be held? |
 |---|---|
 | [![Memory saves a lookup on the second run. First run 3 lookups, Save a hint Filing path, Second run 2 lookups. Both runs recheck two years of filings. The replay makes zero model calls.](https://raw.githubusercontent.com/umairmoinuddin/evidence-research-agent/main/story.png)](https://umairmoinuddin.github.io/evidence-research-agent/) | [![Which orders can the warehouse still hold? Already held $480K, Departed $320K, Still staged $240K. Of $1.04M affected, only $240K still needs a hold request.](https://raw.githubusercontent.com/umairmoinuddin/enterprise-ontology-semantic-layer/main/story.png)](https://umairmoinuddin.github.io/enterprise-ontology-semantic-layer/) |
 | [Replay the filing research](https://umairmoinuddin.github.io/evidence-research-agent/) · [LangGraph source](https://github.com/umairmoinuddin/evidence-research-agent) | [Advance the loading dock clock](https://umairmoinuddin.github.io/enterprise-ontology-semantic-layer/) · [MCP tools](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer) |
 
-[Architecture review](https://umairmoinuddin.github.io/scaled-genai-architect/) · [CRM scoring](https://umairmoinuddin.github.io/snowflake-spec-driven-development/) · [Delayed sensor data](https://umairmoinuddin.github.io/cold-chain-replay/) · [Voice interruptions](https://umairmoinuddin.github.io/voice-turn-lab/)
+| Architecture review | CRM scoring |
+|---|---|
+| [![Who can approve the rollout? Missing proof 8 of 9, Verify revocation 9 of 9, Next decision Human review. Complete evidence opens human review. Approval stays with the reviewer.](https://raw.githubusercontent.com/umairmoinuddin/scaled-genai-architect/main/story.png)](https://umairmoinuddin.github.io/scaled-genai-architect/) | [![The same lead wins with the wrong score. Count every event 20 points, Deduplicate 10 points. A duplicate reply pushes Avery over the HOT threshold.](https://raw.githubusercontent.com/umairmoinuddin/snowflake-spec-driven-development/main/story.png)](https://umairmoinuddin.github.io/snowflake-spec-driven-development/) |
+
+| Delayed sensor data | Voice interruptions |
+|---|---|
+| [![A late reading breaks the alert window. Minute 5 High, Minute 10 · late Low, Minute 15 High. Replay withdraws the alert and preserves the original decision.](https://raw.githubusercontent.com/umairmoinuddin/cold-chain-replay/main/story.png)](https://umairmoinuddin.github.io/cold-chain-replay/) | [![Can a stale answer reach playback? First request Lost badge, Interruption Laptop return, Badge callback Discard. The turn ID check discards the late badge result before playback.](https://raw.githubusercontent.com/umairmoinuddin/voice-turn-lab/main/story.png)](https://umairmoinuddin.github.io/voice-turn-lab/) |
+
+## Healthcare research
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/umairmoinuddin/medical-imaging-inference-benchmark"><strong>Medical imaging inference benchmark</strong></a><br><br>
+<a href="https://github.com/umairmoinuddin/medical-imaging-inference-benchmark"><img src="https://raw.githubusercontent.com/umairmoinuddin/umairmoinuddin/main/previews/medical-imaging-inference-benchmark.png" width="100%" alt="Medical imaging inference benchmark"></a>
+<p>The same chest X-ray CNN scored 0.960 AUROC internally and 0.571 externally. Inspect the frozen-model comparison and its limitations.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/umairmoinuddin/imaging-model-tradeoffs"><strong>Imaging model trade-offs</strong></a><br><br>
+<a href="https://github.com/umairmoinuddin/imaging-model-tradeoffs"><img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/pneumoniamnist-test-0.png" width="46%" alt="PneumoniaMNIST chest radiograph"> <img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/breastmnist-test-0.png" width="46%" alt="BreastMNIST ultrasound"></a>
+<p>At a 0.35 ms CPU limit, three of four chest X-ray models qualify. <a href="https://umairmoinuddin.github.io/imaging-model-tradeoffs/">Adjust the latency budget</a> to compare the alternatives.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/umairmoinuddin/clinical-quality-audit"><strong>Clinical quality audit</strong></a><br><br>
+<p align="center"><a href="https://github.com/umairmoinuddin/clinical-quality-audit"><img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/ward.jpg" width="50%" alt="Empty patient room at the NIH Clinical Research Center"></a></p>
+<p>One correction changes a denominator from 100 to 40. See how the SQL handles duplicate submissions and conflicting revisions.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/umairmoinuddin/medical-device-replay"><strong>Medical device replay</strong></a><br><br>
+<a href="https://github.com/umairmoinuddin/medical-device-replay"><img src="https://raw.githubusercontent.com/umairmoinuddin/medical-device-replay/main/hospital-monitor.jpg" width="100%" alt="Hospital bedside monitor photographed by Tony Webster"></a>
+<p>What if an older reading arrives twice after a newer one? Replay five messages to separate delays, duplicates and ordering faults.</p>
+</td>
+</tr>
+</table>
+
+*For research only. [Image credits and licenses](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/IMAGE-CREDITS.md)*
 
 ## Enterprise AI work
 
@@ -37,6 +74,8 @@ The public projects use synthetic examples and public research data, separate fr
 
 ### 1. When should an agent stop?
 
+[![More workers, same 28 of 100 verified. One worker 232–244 ms, Three workers 702–708 ms. Use one worker here. Three increased latency with no gain in accuracy.](https://raw.githubusercontent.com/umairmoinuddin/applied-ai-evaluation-platform/main/story.png)](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/FIELD.md)
+
 [Run the live demo](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Model training](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/train_browser.py) · [Concurrency benchmark](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/FIELD.md)
 
 The browser model disagreed with the routing policy on **314 of 7,104** unseen combinations. Select **Load reporting incident**, simulate a quality tool timeout and retry the same incident. The agent withholds its recommendation when evidence disappears.
@@ -44,6 +83,8 @@ The browser model disagreed with the routing policy on **314 of 7,104** unseen c
 In a separate local Llama experiment, one and three workers each verified only 28 of 100 distinct incidents per run. Three workers more than doubled p95 latency. I’d keep the single worker on this setup.
 
 ### 2. Can perfect accuracy hide a failure?
+
+[![112 of 112 dropped to zero on unseen delays. Original suite 112 / 112, Retrain without Upstream, Delay holdout 0 / 10. Removing upstream delays from training exposed a gap across all three seeds.](https://raw.githubusercontent.com/umairmoinuddin/snowflake-incident-investigator/main/story.png)](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/transfer.json)
 
 [Incident investigator](https://github.com/umairmoinuddin/snowflake-incident-investigator) · [112-case results](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/evidence.json) · [Family holdouts](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/transfer.json)
 
@@ -59,6 +100,10 @@ A learned policy missed every upstream delay. Reweighting recovered all ten, but
 
 [Open-weight feature steering](https://github.com/umairmoinuddin/governed-text-to-sql/tree/main/open_weights) · [Kubernetes rollout and traces](https://github.com/umairmoinuddin/model-release-review/tree/main/canary) · [Independent retrieval benchmark](https://github.com/umairmoinuddin/scoped-rag-eval/blob/main/EXTERNAL.md)
 
+| Retrieval baselines | Voice cancellation |
+|---|---|
+| [![BM25 found evidence for 51 more queries. Term overlap 194 / 300, BM25 245 / 300. The 17-point gain measures ranking. Access checks run separately.](https://raw.githubusercontent.com/umairmoinuddin/scoped-rag-eval/main/story.png)](https://github.com/umairmoinuddin/scoped-rag-eval/blob/main/EXTERNAL.md) | [![Audio persisted after the queue cleared. Sender Clear queue, Receiver Signal in 20/20, Last signal · p95 79.96 ms. All 20 interruptions left signal at the receiver. Caller perception is untested.](https://raw.githubusercontent.com/umairmoinuddin/livekit-customer-360/main/story.png)](https://github.com/umairmoinuddin/livekit-customer-360/blob/main/receiver.py) |
+
 | Study | Finding |
 |---|---|
 | [Mechanistic interpretability and feature steering](https://github.com/umairmoinuddin/governed-text-to-sql) | A sparse feature shifted the intended score and changed up to 49 unrelated predictions. |
@@ -68,7 +113,3 @@ A learned policy missed every upstream delay. Reweighting recovered all ten, but
 | [Release review](https://github.com/umairmoinuddin/model-release-review) | After [12,288 requests in a disposable Kubernetes cluster](https://github.com/umairmoinuddin/model-release-review/actions/runs/52261245467#summary-161615367755), a forced outage triggered a hold. Image rollback restored the expected route. |
 
 [14 research topics with code](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/CAPABILITIES.md) · [93 historical regression checks at pinned revisions](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json) · [SCALED architecture guide](https://github.com/umairmoinuddin/scaled-genai-architect)
-
-## Healthcare research
-
-[Imaging benchmark](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) · [Inference trade-offs](https://github.com/umairmoinuddin/imaging-model-tradeoffs) · [Clinical quality audit](https://github.com/umairmoinuddin/clinical-quality-audit) · [Device event replay](https://github.com/umairmoinuddin/medical-device-replay)
