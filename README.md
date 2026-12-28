@@ -55,7 +55,7 @@ These independent exercises illustrate how I approach engineering decisions. The
 
 ## Can an agent give the right answer and still violate access rules?
 
-[![15,360 correct answers hid 384 unauthorized reads. Role violations 192, Tenant violations 192, Scoped cache 0 violations. The scoped cache fixed both. A separate retrieval test still blocks release.](https://raw.githubusercontent.com/umairmoinuddin/fleet-evals/main/story.png)](https://umairmoinuddin.github.io/fleet-evals/)
+<p align="center"><a href="https://umairmoinuddin.github.io/fleet-evals/"><img src="https://raw.githubusercontent.com/umairmoinuddin/fleet-evals/main/story.png" width="520" alt="15,360 correct answers hid 384 unauthorized reads. Role violations 192, Tenant violations 192, Scoped cache 0 violations. The scoped cache fixed both. A separate retrieval test still blocks release."></a></p>
 
 [Inspect the trace](https://umairmoinuddin.github.io/fleet-evals/) · [Read the experiment](https://github.com/umairmoinuddin/fleet-evals) · [Explore eight demos and six research experiments](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/PROJECTS.md)
 
