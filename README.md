@@ -36,6 +36,26 @@ Could an employee use an agent to read a record they couldn’t open directly? I
 
 A sales team needs to know whether it can trust a revenue total. I designed a reconciliation test against Power BI. For the same rep, account and period, both systems must agree to the cent. The design and synthetic demo are complete. Production verification is pending. If the totals differ, I’d check account matching, reporting periods and metric definitions before expanding access.
 
+## Start here — Three engineering decisions
+
+### Can a correct answer hide an unauthorized read?
+
+In 15,360 synthetic traces, every final answer was correct, yet the tool made **384 unauthorized reads**. I changed the cache key to include tenant, role and policy revision. The replay caught zero violations after the fix. I still held the release because retrieval passed only 9 of 12 separate cases.
+
+[Inspect a trace](https://umairmoinuddin.github.io/fleet-evals/) · [Cache and grader code](https://github.com/umairmoinuddin/fleet-evals/blob/main/fleet.py) · [Results](https://github.com/umairmoinuddin/fleet-evals/blob/main/report.json)
+
+### Would three workers improve incident routing?
+
+I kept one worker for this local Llama setup. One and three workers each verified **28 of 100 incidents** per run. With three workers, p95 latency rose from 232–244 ms to 702–708 ms.
+
+[Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Benchmark code](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/live.py) · [Timing results](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/FIELD.md)
+
+### Would I let a model approve an incident route?
+
+I kept the rule-based check in charge. On a synthetic panel, two local model judges each accepted **all 50 incorrect proposals**. Independent human ratings are still pending.
+
+[Try grading a case](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/review.html) · [Scoring code](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/panel.py) · [Judge comparison](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/PANEL.md)
+
 ## Engineering leadership
 
 ### How I lead teams through delivery
