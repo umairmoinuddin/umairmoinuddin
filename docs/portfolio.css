@@ -1,0 +1,37 @@
+:root{--ink:#11283b;--link:#075f70;--paper:#f6f8f9;--card:white;--edge:#dbe3e8;--margin:clamp(16px,3.5vw,84px);--gap:clamp(16px,1.7vw,38px);font:clamp(16px,1.05vw,21px)/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.55rem;padding:1.1rem var(--margin);background:#0d1b30;color:white;font-size:.9rem}
+nav a,footer a{color:#ecf2ff;text-decoration:none}
+nav a:hover,footer a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto;font-weight:750;color:#60e4c1}
+header{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:5vw;padding:clamp(36px,4.5vw,110px) var(--margin);background:#10283e;color:#f6faff}
+header p{color:#d9e5ee}
+header strong{color:#79ead0;font-weight:560}
+h1,h2,h3{line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(40px,4.6vw,116px);letter-spacing:-.048em;margin-bottom:1.2rem}
+h2{font-size:clamp(29px,2.45vw,68px);letter-spacing:-.035em;margin-bottom:1.2rem}
+h3{font-size:1.23rem;letter-spacing:-.018em;margin-bottom:1rem}
+p+p{margin-top:.85em}
+section{padding:clamp(32px,3.4vw,84px) var(--margin);border-bottom:1px solid var(--edge)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin:1.4rem 0}
+article{padding:clamp(14px,1.35vw,32px);background:var(--card);border:1px solid var(--edge);border-radius:16px;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto;border-radius:8px}
+article img{width:100%;margin:1rem 0}
+#interactive-projects .cards,#healthcare-research .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#healthcare-research article>a:not(:first-child),#healthcare-research article>p[align]{display:flex;align-items:center;justify-content:center;gap:2%;height:clamp(165px,17vw,385px);margin:1rem 0}
+#healthcare-research article>p[align] a{height:100%;display:block}
+#healthcare-research img{object-fit:contain;height:100%;max-width:100%;width:auto;margin:0}
+#healthcare-research img[width="46%"]{max-width:48%}
+table{width:100%;border-spacing:0;border-collapse:collapse;background:var(--card);margin:1.5rem 0;line-height:1.45}
+td,th{text-align:left;border:1px solid var(--edge);padding:1rem;overflow-wrap:anywhere}
+th{background:var(--edge)}
+#can-an-agent-give-the-right-answer-and-still-violate-access-rules td{width:50%}
+#can-an-agent-give-the-right-answer-and-still-violate-access-rules img{max-width:520px;margin:auto}
+@media(min-width:1450px){#healthcare-research .cards{grid-template-columns:repeat(4,minmax(0,1fr))}#healthcare-research article>a:not(:first-child),#healthcare-research article>p[align]{height:11vw}}
+@media(max-width:1000px){header,.cards{grid-template-columns:1fr}header{gap:1.3rem}nav{gap:10px 18px}nav a:first-child{width:100%}article img{max-width:720px;margin-inline:auto}}
+@media(max-width:720px){#interactive-projects .cards,#healthcare-research .cards{grid-template-columns:1fr}table,tbody,tr,td{display:block;width:100%!important}thead{display:none}td{padding:.85rem}td+td{border-top:0}tr+tr{margin-top:.75rem}td:first-child{font-weight:650}section{overflow-wrap:anywhere}nav{font-size:.85rem}h1{font-size:2.4rem}}
+@media(prefers-color-scheme:dark){:root{--ink:#e2eef6;--paper:#081525;--card:#122338;--edge:#264057;--link:#7ce4ce}}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.5rem}.actions a{color:white;text-decoration:none;font-weight:600;font-size:.9rem;border:1px solid #80a8be;border-radius:8px;padding:.62rem .9rem}.actions a:first-child{background:#79ead0;color:#10283e;border-color:#79ead0}.actions a:hover{text-decoration:underline}

@@ -8,7 +8,9 @@ I help teams decide when an AI system can act, when it should ask for clarificat
 
 I advise executives on which AI projects to pursue and work alongside engineers to build them. I also mentor teams on troubleshooting and production readiness.
 
-[Enterprise AI at Work](#enterprise-ai-at-work) · [Interactive projects](#interactive-projects) · [Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [Healthcare gallery](#healthcare-research) · [Engineering leadership](#engineering-leadership) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
+[Enterprise AI at Work](#enterprise-ai-at-work) · [Engineering leadership](#engineering-leadership) · [Interactive projects](#interactive-projects) · [Healthcare gallery](#healthcare-research) · [AI research](#ai-research-and-evaluation)
+
+[Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
 
 ## Enterprise AI at Work
 
@@ -55,11 +57,14 @@ These independent exercises illustrate how I approach engineering decisions. The
 
 ## Can an agent give the right answer and still violate access rules?
 
-<p align="center"><a href="https://umairmoinuddin.github.io/fleet-evals/"><img src="https://raw.githubusercontent.com/umairmoinuddin/fleet-evals/main/story.png" width="520" alt="15,360 correct answers hid 384 unauthorized reads. Role violations 192, Tenant violations 192, Scoped cache 0 violations. The scoped cache fixed both. A separate retrieval test still blocks release."></a></p>
+<table>
+<tr>
+<td width="59%" align="center"><a href="https://umairmoinuddin.github.io/fleet-evals/"><img src="https://raw.githubusercontent.com/umairmoinuddin/fleet-evals/main/story.png" width="100%" alt="15,360 correct answers hid 384 unauthorized reads. Role violations 192, Tenant violations 192, Scoped cache 0 violations. The scoped cache fixed both. A separate retrieval test still blocks release."></a></td>
+<td width="41%"><strong>Why I held the release</strong><br><br>In this synthetic fleet, the agent refused to share a record its tool had already read. I changed the cache to respect access boundaries and tested the same requests again. The patch passed all 15,360 traces. I’d still hold the release because a separate retrieval challenge passed only 9 of 12 cases.</td>
+</tr>
+</table>
 
 [Inspect the trace](https://umairmoinuddin.github.io/fleet-evals/) · [Read the experiment](https://github.com/umairmoinuddin/fleet-evals) · [Explore eight demos and six research experiments](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/PROJECTS.md)
-
-In this synthetic fleet, the agent refused to share a record its tool had already read. I changed the cache to respect access boundaries and tested the same requests again. The patch passed all 15,360 traces. I’d still hold the release because a separate retrieval challenge passed only 9 of 12 cases.
 
 ## Interactive projects
 
@@ -71,10 +76,12 @@ In this synthetic fleet, the agent refused to share a record its tool had alread
 | Architecture review | CRM scoring |
 |---|---|
 | [![Who can approve the rollout? Missing proof 8 of 9, Verify revocation 9 of 9, Next decision Human review. Complete evidence opens human review. Approval stays with the reviewer.](https://raw.githubusercontent.com/umairmoinuddin/scaled-genai-architect/main/story.png)](https://umairmoinuddin.github.io/scaled-genai-architect/) | [![The same lead wins with the wrong score. Count every event 20 points, Deduplicate 10 points. A duplicate reply pushes Avery over the HOT threshold.](https://raw.githubusercontent.com/umairmoinuddin/snowflake-spec-driven-development/main/story.png)](https://umairmoinuddin.github.io/snowflake-spec-driven-development/) |
+| [Review the nine gates](https://umairmoinuddin.github.io/scaled-genai-architect/) | [Change the scoring policy](https://umairmoinuddin.github.io/snowflake-spec-driven-development/) |
 
 | Delayed sensor data | Voice interruptions |
 |---|---|
 | [![A late reading breaks the alert window. Minute 5 High, Minute 10 · late Low, Minute 15 High. Replay withdraws the alert and preserves the original decision.](https://raw.githubusercontent.com/umairmoinuddin/cold-chain-replay/main/story.png)](https://umairmoinuddin.github.io/cold-chain-replay/) | [![Can a stale answer reach playback? First request Lost badge, Interruption Laptop return, Badge callback Discard. The turn ID check discards the late badge result before playback.](https://raw.githubusercontent.com/umairmoinuddin/voice-turn-lab/main/story.png)](https://umairmoinuddin.github.io/voice-turn-lab/) |
+| [Replay delayed readings](https://umairmoinuddin.github.io/cold-chain-replay/) | [Interrupt an answer](https://umairmoinuddin.github.io/voice-turn-lab/) |
 
 ## Healthcare research
 
@@ -88,19 +95,19 @@ In this synthetic fleet, the agent refused to share a record its tool had alread
 <td width="50%" valign="top">
 <a href="https://github.com/umairmoinuddin/imaging-model-tradeoffs"><strong>Imaging model trade-offs</strong></a><br><br>
 <a href="https://github.com/umairmoinuddin/imaging-model-tradeoffs"><img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/pneumoniamnist-test-0.png" width="46%" alt="PneumoniaMNIST chest radiograph"> <img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/breastmnist-test-0.png" width="46%" alt="BreastMNIST ultrasound"></a>
-<p>At a 0.35 ms CPU limit, three of four chest X-ray models qualify. <a href="https://umairmoinuddin.github.io/imaging-model-tradeoffs/">Adjust the latency budget</a> to compare the alternatives.</p>
+<p>Three of four chest models met the pooled 0.35 ms CPU limit. None met it in all five windows. <a href="https://umairmoinuddin.github.io/imaging-model-tradeoffs/">Adjust the latency budget</a> to compare the alternatives.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/umairmoinuddin/clinical-quality-audit"><strong>Clinical quality audit</strong></a><br><br>
 <p align="center"><a href="https://github.com/umairmoinuddin/clinical-quality-audit"><img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/ward.jpg" width="50%" alt="Empty patient room at the NIH Clinical Research Center"></a></p>
-<p>One correction changes a denominator from 100 to 40. See how the SQL handles duplicate submissions and conflicting revisions.</p>
+<p>One correction changes a denominator from 100 to 40. The revised SQL withheld all five synthetic reports with incomplete keys.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/umairmoinuddin/medical-device-replay"><strong>Medical device replay</strong></a><br><br>
 <a href="https://github.com/umairmoinuddin/medical-device-replay"><img src="https://raw.githubusercontent.com/umairmoinuddin/medical-device-replay/main/hospital-monitor.jpg" width="100%" alt="Hospital bedside monitor photographed by Tony Webster"></a>
-<p>What if an older reading arrives twice after a newer one? Replay five messages to separate delays, duplicates and ordering faults.</p>
+<p>A message without an ID made the next valid reading look late. The revised replay passed all 11 synthetic scenarios.</p>
 </td>
 </tr>
 </table>
@@ -132,6 +139,8 @@ A learned policy missed every upstream delay. Reweighting recovered all ten, but
 ### 3. Will an image rollback restore the right response?
 
 [![Did rollback restore the expected route? Policy image REPORT, Forced outage 503 · REVIEW, After rollback REPORT. The probe checks the response after rollback on the same boundary input.](https://raw.githubusercontent.com/umairmoinuddin/model-release-review/main/story.png)](https://github.com/umairmoinuddin/model-release-review/tree/main/canary)
+
+The test removed a downstream service to force an outage. After rollback, the same request returned the expected route. [Inspect the recovery test](https://github.com/umairmoinuddin/model-release-review/tree/main/canary).
 
 ## AI research and evaluation
 
