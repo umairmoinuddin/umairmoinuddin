@@ -6,11 +6,19 @@ I work on **applied AI architecture** for enterprise teams. I’m interested in 
 
 ### How I approach a deployment
 
-- **Start with a decision.** Define who acts on the answer and what a wrong answer would cost.
-- **Make access explicit.** Scope retrieval and SQL to the user’s permissions before returning evidence.
-- **Test what changes.** Recheck assumptions when a policy changes, an approval expires or a model sees a new population.
+I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to organize six design decisions across the life of a GenAI application. The diagram traces a request from the client to the response, then shows how the team decides whether to expand or roll back a release.
+
+[![Scope, Connect, Align, Latency, Evaluate and Deploy above an end-to-end request path and operations loop](previews/scaled.png)](https://github.com/umairmoinuddin/scaled-genai-architect)
+
+[Architecture skill](https://github.com/umairmoinuddin/scaled-genai-architect/tree/main/skills/scaled-architect) · [Slide deck](https://github.com/umairmoinuddin/scaled-genai-architect/tree/main/slides) · [OWASP review](https://github.com/umairmoinuddin/scaled-genai-architect/blob/main/skills/scaled-architect/references/threats.md)
 
 ### Selected projects
+
+#### [Applied AI evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform)
+
+[![Five pinned projects with 26, 24, 21, 14 and 8 checks](https://raw.githubusercontent.com/umairmoinuddin/applied-ai-evaluation-platform/main/results.png)](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json)
+
+One command runs five offline suites. Open the report to see each assertion, the exact code revision and the next test.
 
 #### Agents and Snowflake
 
@@ -28,15 +36,15 @@ I work on **applied AI architecture** for enterprise teams. I’m interested in 
 
 | [Medical imaging inference benchmark](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) | [Imaging model trade-offs](https://github.com/umairmoinuddin/imaging-model-tradeoffs) |
 | --- | --- |
-| [![Medical imaging inference benchmark](previews/medical-imaging-inference-benchmark.png)](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) | [![Imaging model trade-offs](previews/imaging-model-tradeoffs.png)](https://github.com/umairmoinuddin/imaging-model-tradeoffs) |
+| [![Medical imaging inference benchmark](previews/medical-imaging-inference-benchmark.png)](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) | [<img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/pneumoniamnist-test-0.png" width="44%" alt="PneumoniaMNIST chest radiograph"> <img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/breastmnist-test-0.png" width="44%" alt="BreastMNIST ultrasound">](https://github.com/umairmoinuddin/imaging-model-tradeoffs) |
 | The same chest X-ray CNN scored 0.960 AUROC internally and 0.571 externally. Inspect the frozen-model comparison and its limitations. | Explore 4,000 CPU measurements across eight model and dataset combinations. Change the latency target to see which models fit. |
 
 | [Clinical quality audit](https://github.com/umairmoinuddin/clinical-quality-audit) | [Medical device replay](https://github.com/umairmoinuddin/medical-device-replay) |
 | --- | --- |
-| [![Clinical quality audit](previews/clinical-quality-audit.png)](https://github.com/umairmoinuddin/clinical-quality-audit) | [![Medical device replay](previews/medical-device-replay.png)](https://github.com/umairmoinuddin/medical-device-replay) |
+| [<img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/ward.jpg" width="22%" alt="NIH patient room"> <img src="previews/clinical-quality-audit.png" width="73%" alt="Synthetic ward rates">](https://github.com/umairmoinuddin/clinical-quality-audit) | [![Medical device replay](previews/medical-device-replay.png)](https://github.com/umairmoinuddin/medical-device-replay) |
 | One correction changes a denominator from 100 to 40. See how the SQL handles duplicate submissions and conflicting revisions. | A message arriving 16 seconds late was out of order. A 40-second delay was in order. Replay both sequences. |
 
-*Research only. The X-ray preview enlarges PneumoniaMNIST test image 0. [Yang et al. and original data credits](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+*Research only. The radiographs and ultrasound enlarge test image 0 from PneumoniaMNIST and BreastMNIST. [Yang et al. and original data credits](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [NIH patient room](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg) by Diane A. Reid, NCI, public domain. The audit uses fictional counts.*
 
 #### Reliability and governance
 
