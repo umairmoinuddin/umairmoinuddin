@@ -60,6 +60,6 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 | [Cold-chain incident replay](https://github.com/umairmoinuddin/cold-chain-replay) | [Voice turn lab](https://github.com/umairmoinuddin/voice-turn-lab) |
 | --- | --- |
 | [![Cold-chain incident replay](previews/cold-chain-replay.png)](https://github.com/umairmoinuddin/cold-chain-replay) | [![Voice turn lab](previews/voice-turn-lab.png)](https://github.com/umairmoinuddin/voice-turn-lab) |
-| A late reading retracts an alert. Replay the timeline across 100 shuffled sequences. | Interrupt a browser assistant and see how it prevents an old response from playing after the question changes. |
+| The baseline asked for review for the wrong reason in 1,980 of 5,040 synthetic arrival orders. [Replay the correction](https://github.com/umairmoinuddin/cold-chain-replay/raw/refs/heads/main/walkthrough.html) and compare the evidence. | Interrupt a browser assistant and see how it prevents an old response from playing after the question changes. |
 
 These independent projects use synthetic fixtures or public research datasets. They contain no customer records. The imaging studies are unsuitable for clinical use.
