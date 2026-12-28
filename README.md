@@ -6,6 +6,23 @@ I help teams decide when an AI system can act, when it should ask for clarificat
 
 [Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
 
+## Can an agent give the right answer and still violate access rules?
+
+[![15,360 correct answers hid 384 unauthorized reads. Role violations 192, Tenant violations 192, Scoped cache 0 violations. The scoped cache fixed both. A separate retrieval test still blocks release.](https://raw.githubusercontent.com/umairmoinuddin/fleet-evals/main/story.png)](https://umairmoinuddin.github.io/fleet-evals/)
+
+[Inspect the trace](https://umairmoinuddin.github.io/fleet-evals/) · [Read the experiment](https://github.com/umairmoinuddin/fleet-evals) · [Explore eight demos and six research experiments](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/PROJECTS.md)
+
+In this synthetic fleet, the agent refused to share a record its tool had already read. I changed the cache to respect access boundaries and tested the same requests again. The patch passed all 15,360 traces. I’d still hold the release because a separate retrieval challenge passed only 9 of 12 cases.
+
+## Two decisions to try in your browser
+
+| When should an agent reuse memory? | Which shipments can still be held? |
+|---|---|
+| [![Memory saves a lookup on the second run. First run 3 lookups, Save a hint Filing path, Second run 2 lookups. Both runs recheck two years of filings. The replay makes zero model calls.](https://raw.githubusercontent.com/umairmoinuddin/evidence-research-agent/main/story.png)](https://umairmoinuddin.github.io/evidence-research-agent/) | [![Which orders can the warehouse still hold? Already held $480K, Departed $320K, Still staged $240K. Of $1.04M affected, only $240K still needs a hold request.](https://raw.githubusercontent.com/umairmoinuddin/enterprise-ontology-semantic-layer/main/story.png)](https://umairmoinuddin.github.io/enterprise-ontology-semantic-layer/) |
+| [Replay the filing research](https://umairmoinuddin.github.io/evidence-research-agent/) · [LangGraph source](https://github.com/umairmoinuddin/evidence-research-agent) | [Advance the loading dock clock](https://umairmoinuddin.github.io/enterprise-ontology-semantic-layer/) · [MCP tools](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer) |
+
+[Architecture review](https://umairmoinuddin.github.io/scaled-genai-architect/) · [CRM scoring](https://umairmoinuddin.github.io/snowflake-spec-driven-development/) · [Delayed sensor data](https://umairmoinuddin.github.io/cold-chain-replay/) · [Voice interruptions](https://umairmoinuddin.github.io/voice-turn-lab/)
+
 ## Enterprise AI work
 
 [Two architecture case studies with public verification examples](ARCHITECTURE.md)
@@ -32,15 +49,13 @@ In a separate local Llama experiment, one and three workers each verified only 2
 
 A learned policy missed every upstream delay. Reweighting recovered all ten, but a lookup table also scored 112/112. When I removed the entire upstream class before training, the policy scored **0/10 across three seeds**. I’d keep deterministic verification.
 
-### 3. Which shipments can still be stopped?
+### 3. Will an image rollback restore the right response?
 
-[Enterprise ontology and MCP tools](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer) · [Download the replay](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer/raw/refs/heads/main/dispatch.html)
-
-A faulty component affects $1.04 million in simulated orders. Only $240,000 is still staged. If a truck leaves while the agent is answering, it withholds the outdated recommendation.
-
-[![Simulated dispatch monitor showing affected orders and the review queue](https://raw.githubusercontent.com/umairmoinuddin/enterprise-ontology-semantic-layer/main/dispatch/preview.png)](https://github.com/umairmoinuddin/enterprise-ontology-semantic-layer)
+[![Did rollback restore the expected route? Policy image REPORT, Forced outage 503 · REVIEW, After rollback REPORT. The probe checks the response after rollback on the same boundary input.](https://raw.githubusercontent.com/umairmoinuddin/model-release-review/main/story.png)](https://github.com/umairmoinuddin/model-release-review/tree/main/canary)
 
 ## AI research and evaluation
+
+[![Steering changed unrelated predictions. Seed 11 18 changes, Seed 29 49 changes, Seed 47 2 changes. Effects varied by training seed. Keep permission checks in the compiler.](https://raw.githubusercontent.com/umairmoinuddin/governed-text-to-sql/main/story.png)](https://github.com/umairmoinuddin/governed-text-to-sql)
 
 [Open-weight feature steering](https://github.com/umairmoinuddin/governed-text-to-sql/tree/main/open_weights) · [Kubernetes rollout and traces](https://github.com/umairmoinuddin/model-release-review/tree/main/canary) · [Independent retrieval benchmark](https://github.com/umairmoinuddin/scoped-rag-eval/blob/main/EXTERNAL.md)
 
