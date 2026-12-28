@@ -54,7 +54,7 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/umairmoinuddin/clinical-quality-audit"><strong>Clinical quality audit</strong></a><br><br>
-<a href="https://github.com/umairmoinuddin/clinical-quality-audit"><img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/ward.jpg" width="22%" alt="NIH patient room"> <img src="previews/clinical-quality-audit.png" width="73%" alt="Synthetic ward rates"></a>
+<a href="https://github.com/umairmoinuddin/clinical-quality-audit"><img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/clinical-records.jpg" width="100%" alt="Physician assistant entering data into an electronic health record"></a>
 <p>One correction changes a denominator from 100 to 40. See how the SQL handles duplicate submissions and conflicting revisions.</p>
 </td>
 <td width="50%" valign="top">
@@ -65,7 +65,7 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 </tr>
 </table>
 
-*Research only. The radiographs and ultrasound enlarge test image 0 from PneumoniaMNIST and BreastMNIST. [Yang et al. and original data credits](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [NIH patient room](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg) by Diane A. Reid, NCI, public domain. The audit uses fictional counts. [Hospital Patient Monitor](https://commons.wikimedia.org/wiki/File:Hospital_Patient_Monitor_%2817239884329%29.jpg) by Tony Webster, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), resized.*
+*For research only. [Image credits and licenses](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/IMAGE-CREDITS.md)*
 
 ### Selected projects
 
