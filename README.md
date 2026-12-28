@@ -50,7 +50,7 @@ A faulty component affects $1.04 million in simulated orders. Only $240,000 is s
 | [LLM-as-a-Judge and human review](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/PANEL.md) | Two local models accepted all 50 incorrect proposals. Independent human ratings are pending. |
 | [Scoped retrieval](https://github.com/umairmoinuddin/scoped-rag-eval) | Both methods withheld 32/32 blocked requests. On the separate SciFact benchmark, BM25 beat word overlap by 17 percentage points at rank 10. |
 | [Voice support](https://github.com/umairmoinuddin/livekit-customer-360) | The sender queue cleared, yet a second LiveKit participant still received signal for 80 ms at p95 on loopback. |
-| [Release review](https://github.com/umairmoinuddin/model-release-review) | A Kubernetes gateway returned 503 during a forced outage. Restoring the previous image brought back the expected routing decision. |
+| [Release review](https://github.com/umairmoinuddin/model-release-review) | After [12,288 requests in a disposable Kubernetes cluster](https://github.com/umairmoinuddin/model-release-review/actions/runs/52261245467#summary-161615367755), a forced outage triggered a hold. Image rollback restored the expected route. |
 
 [14 research topics with code](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/CAPABILITIES.md) · [93 historical regression checks at pinned revisions](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json) · [SCALED architecture guide](https://github.com/umairmoinuddin/scaled-genai-architect)
 
