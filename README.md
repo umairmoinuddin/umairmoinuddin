@@ -10,7 +10,7 @@ I advise executives on which AI projects to pursue and work alongside engineers 
 
 [Enterprise AI at Work](#enterprise-ai-at-work) · [Engineering leadership](#engineering-leadership) · [Interactive projects](#interactive-projects) · [Healthcare gallery](#healthcare-research) · [AI research](#ai-research-and-evaluation)
 
-[Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
+[**Open full-width portfolio ↗**](https://umairmoinuddin.github.io/umairmoinuddin/) · [Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
 
 ## Enterprise AI at Work
 
