@@ -4,6 +4,14 @@ I work on **applied AI architecture** for enterprise teams. I’m interested in 
 
 `Applied AI architecture` · `Forward-deployed engineering` · `Snowflake` · `Evaluation and governance`
 
+### How I approach Gen AI deployment
+
+I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to organize six design decisions across the life of a GenAI application. The diagram traces a request from the client to the response, then shows how the team decides whether to expand or roll back a release.
+
+[![Scope, Connect, Align, Latency, Evaluate and Deploy above an end-to-end request path and operations loop](previews/scaled.png)](https://github.com/umairmoinuddin/scaled-genai-architect)
+
+[Architecture skill](https://github.com/umairmoinuddin/scaled-genai-architect/tree/main/skills/scaled-architect) · [Slide deck](https://github.com/umairmoinuddin/scaled-genai-architect/tree/main/slides) · [OWASP review](https://github.com/umairmoinuddin/scaled-genai-architect/blob/main/skills/scaled-architect/references/threats.md)
+
 ### Healthcare and model evaluation
 
 | [Medical imaging inference benchmark](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) | [Imaging model trade-offs](https://github.com/umairmoinuddin/imaging-model-tradeoffs) |
@@ -18,25 +26,7 @@ I work on **applied AI architecture** for enterprise teams. I’m interested in 
 
 *Research only. The radiographs and ultrasound enlarge test image 0 from PneumoniaMNIST and BreastMNIST. [Yang et al. and original data credits](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [NIH patient room](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg) by Diane A. Reid, NCI, public domain. The audit uses fictional counts. The bedside monitor is an AI-generated illustration.*
 
-### How I approach Gen AI deployment
-
-I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to organize six design decisions across the life of a GenAI application. The diagram traces a request from the client to the response, then shows how the team decides whether to expand or roll back a release.
-
-[![Scope, Connect, Align, Latency, Evaluate and Deploy above an end-to-end request path and operations loop](previews/scaled.png)](https://github.com/umairmoinuddin/scaled-genai-architect)
-
-[Architecture skill](https://github.com/umairmoinuddin/scaled-genai-architect/tree/main/skills/scaled-architect) · [Slide deck](https://github.com/umairmoinuddin/scaled-genai-architect/tree/main/slides) · [OWASP review](https://github.com/umairmoinuddin/scaled-genai-architect/blob/main/skills/scaled-architect/references/threats.md)
-
 ### Selected projects
-
-#### [Applied AI evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform)
-
-**The retriever passed 16/16. Would I ship it?** I asked 12 new questions, including “Who approves annual leave?” The policy contained the answer. The assistant stayed silent.
-
-[![Twelve paired cases show where aliases recovered three answers and reranking added none](https://raw.githubusercontent.com/umairmoinuddin/applied-ai-evaluation-platform/main/challenge.png)](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/paired.json)
-
-**My recommendation was HOLD.** The reranker preserved all five required refusals but answered only four of seven answerable questions. A simpler alias lookup matched every decision. My next experiment targets the rule that rejects unfamiliar wording.
-
-[Read the evaluation](https://github.com/umairmoinuddin/applied-ai-evaluation-platform#the-release-decision) · [Inspect the 12 synthetic cases](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/challenge.json) · [Explore 93 regression checks across five projects](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json)
 
 #### Agents and Snowflake
 
@@ -63,3 +53,13 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 | The baseline asked for review for the wrong reason in 1,980 of 5,040 synthetic arrival orders. [Replay the correction](https://github.com/umairmoinuddin/cold-chain-replay/raw/refs/heads/main/walkthrough.html) and compare the evidence. | Interrupt a browser assistant and see how it prevents an old response from playing after the question changes. |
 
 These independent projects use synthetic fixtures or public research datasets. They contain no customer records. The imaging studies are unsuitable for clinical use.
+
+### [Applied AI evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform)
+
+**“Who approves annual leave?”** The answer was in the policy, but the assistant stayed silent. It had passed all 16 original tests. When I tried 12 new questions, it missed three answers.
+
+[![Twelve paired cases show where aliases recovered three answers and reranking added none](https://raw.githubusercontent.com/umairmoinuddin/applied-ai-evaluation-platform/main/challenge.png)](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/paired.json)
+
+**I recommended holding the release.** Reranking changed none of the 12 decisions. The matching rule still required every query term to appear in one record. My next test is whether relaxing that rule recovers the missed answers while preserving all five required refusals.
+
+[Read the evaluation](https://github.com/umairmoinuddin/applied-ai-evaluation-platform#the-release-decision) · [Inspect the 12 synthetic cases](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/challenge.json) · [Explore 93 regression checks across five projects](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json)
