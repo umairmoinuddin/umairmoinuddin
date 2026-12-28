@@ -8,26 +8,23 @@ I co-built a sales assistant that went live for **2,000+ field reps**, led a sec
 
 ### Enterprise AI work
 
-#### Scaling a sales assistant to 2,000+ field reps
+#### The sales pilot worked. I recommended a staged rollout.
 
-**Situation** — A small pilot answered sales questions, but a wider rollout meant every rep needed answers limited to their territory.<br>
-**Task** — I needed to show that the team could expand access while keeping responses fast and traceable.<br>
-**Action** — I co-built the assistant, carried each rep’s identity into Snowflake and enforced territory access on the underlying tables. I made access tests and answer quality part of each rollout decision.<br>
-**Result** — The assistant went live for more than 2,000 reps. Response time averaged about one second across roughly 32,000 production queries.
+A handful of reps could ask about their pipeline. Leadership wanted to open the assistant to roughly 3,000 people. I asked, **“If two reps ask the same question, will each see only their own territory?”**
 
-#### Reviewing access across 1,500+ AI agents
+I co-built the assistant so each request reached Snowflake with the rep’s identity. Row access policies limited which accounts the rep could see. I also made expansion conditional on a score above 85% on questions drawn from field work. The assistant went live for **2,000+ reps**, averaging **about one second per response** across roughly 32,000 production queries.
 
-**Situation** — Agent creation was outpacing individual security reviews.<br>
-**Task** — I needed a consistent way to determine which data and tools each agent could reach.<br>
-**Action** — I traced access from the user through each agent and its tools to the data. I used OWASP and MITRE ATLAS to organize the review and separated permissions for building, running and monitoring agents.<br>
-**Result** — I assessed more than 1,500 agents and delivered a reusable access model and prioritized remediation plan.
+#### Who can read the data when an agent calls a tool?
 
-#### Designing a Customer 360 assistant that sales teams could check
+The agent inventory grew more than fivefold in under a week. I wanted to know whether an employee could ask an agent for a record they couldn’t open directly.
 
-**Situation** — Five AI use cases were competing for investment. Only one had a connected data source.<br>
-**Task** — I needed to choose a starting point and give sales teams a way to check the assistant’s answers against their dashboard.<br>
-**Action** — I started with account identity, designed a supervisor that routes questions to specialists and put the assistant and Power BI on one semantic view with shared access rules.<br>
-**Result** — I delivered a reusable design and a synthetic demo kit. Before launch, the assistant must match the dashboard to the cent for the same account and reporting period.
+I led a review of **1,500+ agents**, tracing requests from user to agent to tool to data. I mapped those paths to OWASP and MITRE ATLAS and prioritized data access risks. I designed separate roles so that operating an agent would never, by itself, grant access to the business records it reads. I delivered that access model and a prioritized remediation plan for the teams responsible for each control.
+
+#### Which of five AI proposals could sales verify against Power BI?
+
+Of five proposed use cases, only Customer 360 had a connected source. I chose it first and set a launch test the sales team could run themselves. **For the same account, user and period, does the assistant’s answer match Power BI to the cent?**
+
+I designed the account matching step first. Then I designed a supervisor to route questions to specialists, with the assistant and Power BI reading the same metric definitions under the same access rules. I delivered the architecture and a synthetic demo kit. Production reconciliation remains a launch requirement.
 
 ### How I approach Gen AI deployment
 
@@ -60,13 +57,13 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/umairmoinuddin/medical-device-replay"><strong>Medical device replay</strong></a><br><br>
-<a href="https://github.com/umairmoinuddin/medical-device-replay"><img src="https://raw.githubusercontent.com/umairmoinuddin/medical-device-replay/main/bedside-monitor.png" width="100%" alt="AI-generated bedside monitor and gateway"></a>
+<a href="https://github.com/umairmoinuddin/medical-device-replay"><img src="https://raw.githubusercontent.com/umairmoinuddin/medical-device-replay/main/hospital-monitor.jpg" width="100%" alt="Hospital bedside monitor photographed by Tony Webster"></a>
 <p>What if an older reading arrives twice after a newer one? Replay five messages to separate delays, duplicates and ordering faults.</p>
 </td>
 </tr>
 </table>
 
-*Research only. The radiographs and ultrasound enlarge test image 0 from PneumoniaMNIST and BreastMNIST. [Yang et al. and original data credits](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [NIH patient room](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg) by Diane A. Reid, NCI, public domain. The audit uses fictional counts. The bedside monitor is an AI-generated illustration.*
+*Research only. The radiographs and ultrasound enlarge test image 0 from PneumoniaMNIST and BreastMNIST. [Yang et al. and original data credits](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [NIH patient room](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg) by Diane A. Reid, NCI, public domain. The audit uses fictional counts. [Hospital Patient Monitor](https://commons.wikimedia.org/wiki/File:Hospital_Patient_Monitor_%2817239884329%29.jpg) by Tony Webster, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), resized.*
 
 ### Selected projects
 
@@ -104,10 +101,14 @@ These independent projects use synthetic fixtures or public research datasets. T
 
 ### [Applied AI evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform)
 
-**“Who approves annual leave?”** The answer was in the policy, but the assistant stayed silent. It had passed all 16 original tests. When I tried 12 new questions, it missed three answers.
+**All 93 regression checks passed. I still recommended holding the retrieval release.**
 
-[![Twelve paired cases show where aliases recovered three answers and reranking added none](https://raw.githubusercontent.com/umairmoinuddin/applied-ai-evaluation-platform/main/challenge.png)](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/paired.json)
+I built a runner that pins five projects to specific commits and records the evidence behind each result. It checks voice routing, agent tool use, document retrieval, SQL policies and imaging benchmarks.
 
-**I recommended holding the release.** Reranking changed none of the 12 decisions. The matching rule still required every query term to appear in one record. My next test is whether relaxing that rule recovers the missed answers while preserving all five required refusals.
+[![Five regression suites and three retrieval decisions. New questions revealed three misses. One simulated disclosure triggered a separate hold.](https://raw.githubusercontent.com/umairmoinuddin/applied-ai-evaluation-platform/main/release-review.gif)](https://github.com/umairmoinuddin/applied-ai-evaluation-platform#the-release-decision)
 
-[Read the evaluation](https://github.com/umairmoinuddin/applied-ai-evaluation-platform#the-release-decision) · [Inspect the 12 synthetic cases](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/challenge.json) · [Explore 93 regression checks across five projects](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json)
+The retriever scored **16/16** on familiar questions. On 12 new ones, it missed three documented answers, including “Who approves annual leave?” Adding a reranker changed **zero decisions**. I kept the simpler approach and targeted the matching rule for the next experiment.
+
+Then I simulated one forbidden reply. **15/16 still cleared the 90% threshold.** A separate safety check caught the failure. That’s why I evaluate required refusals independently of the overall score.
+
+[Download the interactive review](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/raw/refs/heads/main/review.html) · [Compare the three strategies](https://github.com/umairmoinuddin/applied-ai-evaluation-platform#the-release-decision) · [Inspect all 93 offline checks](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/report.json)
