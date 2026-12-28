@@ -4,6 +4,20 @@ I work on **applied AI architecture** for enterprise teams. I’m interested in 
 
 `Applied AI architecture` · `Forward-deployed engineering` · `Snowflake` · `Evaluation and governance`
 
+### Healthcare and model evaluation
+
+| [Medical imaging inference benchmark](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) | [Imaging model trade-offs](https://github.com/umairmoinuddin/imaging-model-tradeoffs) |
+| --- | --- |
+| [![Medical imaging inference benchmark](previews/medical-imaging-inference-benchmark.png)](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) | [<img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/pneumoniamnist-test-0.png" width="44%" alt="PneumoniaMNIST chest radiograph"> <img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/breastmnist-test-0.png" width="44%" alt="BreastMNIST ultrasound">](https://github.com/umairmoinuddin/imaging-model-tradeoffs) |
+| The same chest X-ray CNN scored 0.960 AUROC internally and 0.571 externally. Inspect the frozen-model comparison and its limitations. | Explore 4,000 CPU measurements across eight model and dataset combinations. Change the latency target to see which models fit. |
+
+| [Clinical quality audit](https://github.com/umairmoinuddin/clinical-quality-audit) | [Medical device replay](https://github.com/umairmoinuddin/medical-device-replay) |
+| --- | --- |
+| [<img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/ward.jpg" width="22%" alt="NIH patient room"> <img src="previews/clinical-quality-audit.png" width="73%" alt="Synthetic ward rates">](https://github.com/umairmoinuddin/clinical-quality-audit) | [![AI-generated bedside monitor and gateway](https://raw.githubusercontent.com/umairmoinuddin/medical-device-replay/main/bedside-monitor.png)](https://github.com/umairmoinuddin/medical-device-replay) |
+| One correction changes a denominator from 100 to 40. See how the SQL handles duplicate submissions and conflicting revisions. | What if an older reading arrives twice after a newer one? Replay five messages to separate delays, duplicates and ordering faults. |
+
+*Research only. The radiographs and ultrasound enlarge test image 0 from PneumoniaMNIST and BreastMNIST. [Yang et al. and original data credits](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [NIH patient room](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg) by Diane A. Reid, NCI, public domain. The audit uses fictional counts. The bedside monitor is an AI-generated illustration.*
+
 ### How I approach Gen AI deployment
 
 I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to organize six design decisions across the life of a GenAI application. The diagram traces a request from the client to the response, then shows how the team decides whether to expand or roll back a release.
@@ -35,20 +49,6 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 | --- | --- |
 | [![Spec-driven development in Snowflake](previews/snowflake-spec-driven-development.png)](https://github.com/umairmoinuddin/snowflake-spec-driven-development) | [![Governed text-to-SQL](previews/governed-text-to-sql.png)](https://github.com/umairmoinuddin/governed-text-to-sql) |
 | A duplicate CRM reply changes the first sales call. Run two scoring policies and two deliberate failures in a single worksheet. | Gross revenue is $320 and net revenue is $290. The compiler asks which one the user means before executing a scoped query. |
-
-#### Healthcare and model evaluation
-
-| [Medical imaging inference benchmark](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) | [Imaging model trade-offs](https://github.com/umairmoinuddin/imaging-model-tradeoffs) |
-| --- | --- |
-| [![Medical imaging inference benchmark](previews/medical-imaging-inference-benchmark.png)](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) | [<img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/pneumoniamnist-test-0.png" width="44%" alt="PneumoniaMNIST chest radiograph"> <img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/breastmnist-test-0.png" width="44%" alt="BreastMNIST ultrasound">](https://github.com/umairmoinuddin/imaging-model-tradeoffs) |
-| The same chest X-ray CNN scored 0.960 AUROC internally and 0.571 externally. Inspect the frozen-model comparison and its limitations. | Explore 4,000 CPU measurements across eight model and dataset combinations. Change the latency target to see which models fit. |
-
-| [Clinical quality audit](https://github.com/umairmoinuddin/clinical-quality-audit) | [Medical device replay](https://github.com/umairmoinuddin/medical-device-replay) |
-| --- | --- |
-| [<img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/ward.jpg" width="22%" alt="NIH patient room"> <img src="previews/clinical-quality-audit.png" width="73%" alt="Synthetic ward rates">](https://github.com/umairmoinuddin/clinical-quality-audit) | [![Medical device replay](previews/medical-device-replay.png)](https://github.com/umairmoinuddin/medical-device-replay) |
-| One correction changes a denominator from 100 to 40. See how the SQL handles duplicate submissions and conflicting revisions. | A message arriving 16 seconds late was out of order. A 40-second delay was in order. Replay both sequences. |
-
-*Research only. The radiographs and ultrasound enlarge test image 0 from PneumoniaMNIST and BreastMNIST. [Yang et al. and original data credits](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [NIH patient room](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg) by Diane A. Reid, NCI, public domain. The audit uses fictional counts.*
 
 #### Reliability and governance
 
