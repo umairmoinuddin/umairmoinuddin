@@ -8,11 +8,13 @@ I co-built a sales assistant that went live for **2,000+ field reps**, led a sec
 
 ### Enterprise AI work
 
-#### The sales pilot worked. I recommended a staged rollout.
+#### How I helped a customer scale its AI sales assistant to 2,000+ reps
 
-A handful of reps could ask about their pipeline. Leadership wanted to open the assistant to roughly 3,000 people. I asked, **“If two reps ask the same question, will each see only their own territory?”**
+The customer wanted to expand a pilot from a handful of sales reps to roughly 3,000 people. Before rollout, I had to solve a practical access problem. **If two reps ask “What’s in my pipeline?”, each should see only the accounts in their territory.**
 
-I co-built the assistant so each request reached Snowflake with the rep’s identity. Row access policies limited which accounts the rep could see. I also made expansion conditional on a score above 85% on questions drawn from field work. The assistant went live for **2,000+ reps**, averaging **about one second per response** across roughly 32,000 production queries.
+I co-built the assistant so each request carried the rep’s identity into Snowflake, where row access policies enforced territory boundaries. I recommended a staged rollout and required the assistant to score above 85% on questions from the field before expanding access.
+
+The customer rolled out the assistant to **2,000+ reps**. Responses averaged **about one second** across roughly 32,000 production queries.
 
 #### Who can read the data when an agent calls a tool?
 
