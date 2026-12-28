@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="218" viewBox="0 0 1200 218">
+<title>Customer 360 — Design and demo</title><desc>Match accounts → Define metrics → AI and Power BI → Compare totals</desc>
+<defs><linearGradient id="bg"><stop stop-color="#081526"/><stop offset="1" stop-color="#102B3A"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.3" fill="#244055"/></pattern></defs>
+<rect width="1200" height="218" rx="17" fill="url(#bg)"/><rect width="1200" height="218" rx="17" fill="url(#grid)"/>
+<path d="M30 66H1170" stroke="#345064" stroke-width="1.5"/>
+<text x="32" y="44" fill="#48EADB" text-anchor="start" font-family="Arial, sans-serif" font-weight="bold" font-size="27">03   /   CUSTOMER 360</text>
+<text x="1167" y="44" fill="#D7E7F0" text-anchor="end" font-family="Arial, sans-serif" font-weight="bold" font-size="25">Design and demo</text><path d="M206 115h195m-12 -10 13 10-13 10" fill="none" stroke="#48EADB" stroke-opacity=".72" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="156" cy="115" r="34" fill="#112E43" stroke="#48EADB" stroke-width="2"/>
+<path d="M14 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M22 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0" transform="translate(135 94) scale(1.75)" fill="none" stroke="#48EADB" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="156" y="189" fill="#F0F7FF" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="28">Match accounts</text><path d="M502 115h195m-12 -10 13 10-13 10" fill="none" stroke="#48EADB" stroke-opacity=".72" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="452" cy="115" r="34" fill="#112E43" stroke="#48EADB" stroke-width="2"/>
+<path d="M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0 M3 6v12a9 4 0 0 0 18 0V6 M3 12a9 4 0 0 0 18 0" transform="translate(431 94) scale(1.75)" fill="none" stroke="#48EADB" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="452" y="189" fill="#F0F7FF" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="28">Define metrics</text><path d="M798 115h195m-12 -10 13 10-13 10" fill="none" stroke="#48EADB" stroke-opacity=".72" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="748" cy="115" r="34" fill="#112E43" stroke="#48EADB" stroke-width="2"/>
+<path d="M2 12h5q4 0 4-4t4-4h6 M7 12q4 0 4 4t4 4h6 M18 1l3 3-3 3 M18 17l3 3-3 3" transform="translate(727 94) scale(1.75)" fill="none" stroke="#48EADB" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="748" y="189" fill="#F0F7FF" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="28">AI and Power BI</text><circle cx="1044" cy="115" r="34" fill="#112E43" stroke="#48EADB" stroke-width="2"/>
+<path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M7 10h10 M7 14h10" transform="translate(1023 94) scale(1.75)" fill="none" stroke="#48EADB" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1044" y="189" fill="#F0F7FF" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="28">Compare totals</text></svg>

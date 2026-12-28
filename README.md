@@ -1,10 +1,36 @@
-# Umair Moinuddin
+# Hi, I’m Umair Moinuddin 👋
 
 **Principal Technical Architect at Snowflake · Applied AI Architecture & Forward Deployed Engineering**
 
+I’ve spent more than 20 years working with enterprise data. At Snowflake, I work with customers to take AI assistants from a pilot to a rollout. I often start by asking whether two people who ask the same question should see the same answer.
+
 I help teams decide when an AI system can act, when it should ask for clarification and when to stop a rollout. My work spans enterprise data, agent integrations and model evaluation.
 
-[Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [Healthcare gallery](#healthcare-research) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
+[Enterprise AI at Work](#enterprise-ai-at-work) · [Interactive projects](#interactive-projects) · [Try the routing lab](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/) · [Research and evaluation framework](https://github.com/umairmoinuddin/applied-ai-evaluation-platform) · [Healthcare gallery](#healthcare-research) · [LinkedIn](https://www.linkedin.com/in/moinuddinumair/)
+
+## Enterprise AI at Work
+
+The examples below describe my work with customer teams. I built the public experiments independently using synthetic or public data.
+
+[Two architecture case studies with public verification examples](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/ARCHITECTURE.md)
+
+### How I kept sales pipeline answers within each rep’s territory
+
+![Verify the rep’s identity and filter accounts by territory before displaying the pipeline.](https://raw.githubusercontent.com/umairmoinuddin/umairmoinuddin/main/previews/enterprise-sales.svg)
+
+Two reps could ask “What’s in my pipeline?” and need different answers. I designed identity propagation and territory filters so each rep could see only their accounts. I recommended expanding access in stages using questions from the field. Snowflake applied those policies before the assistant saw the records. The customer rolled out the assistant.
+
+### How I reviewed what an agent could read
+
+![Inventory agents, trace tool access, rank risks and apply controls.](https://raw.githubusercontent.com/umairmoinuddin/umairmoinuddin/main/previews/enterprise-access.svg)
+
+Could an employee use an agent to read a record they couldn’t open directly? I led a review of tool permissions and worked with customer teams to separate permission to run an agent from permission to read the underlying records. I traced the caller’s permissions through each tool to the underlying data and prioritized fixes where that path could expand access.
+
+### How I designed a check for Customer 360 answers
+
+![Match accounts, define shared metrics and compare assistant totals with Power BI.](https://raw.githubusercontent.com/umairmoinuddin/umairmoinuddin/main/previews/enterprise-customer.svg)
+
+A sales team needs to know whether it can trust a revenue total. I designed a reconciliation test against Power BI. For the same rep, account and period, both systems must agree to the cent. The design and synthetic demo are complete. Production verification is pending. If the totals differ, I’d check account matching, reporting periods and metric definitions before expanding access.
 
 ## Can an agent give the right answer and still violate access rules?
 
@@ -59,14 +85,6 @@ In this synthetic fleet, the agent refused to share a record its tool had alread
 </table>
 
 *For research only. [Image credits and licenses](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/IMAGE-CREDITS.md)*
-
-## Enterprise AI work
-
-[Two architecture case studies with public verification examples](ARCHITECTURE.md)
-
-- **Sales assistant.** I designed identity propagation and territory filters so each rep could see only their accounts. I recommended expanding access in stages using questions from the field.
-- **Agent governance.** I led a review of tool permissions and worked with customer teams to separate permission to run an agent from permission to read the underlying records.
-- **Customer 360.** I designed a reconciliation test against Power BI. For the same rep, account and period, both systems must agree to the cent. The design and synthetic demo are complete. Production verification is pending.
 
 ## Three engineering decisions you can inspect
 
