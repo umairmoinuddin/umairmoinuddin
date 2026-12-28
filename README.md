@@ -14,15 +14,32 @@ I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to orga
 
 ### Healthcare and model evaluation
 
-| [Medical imaging inference benchmark](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) | [Imaging model trade-offs](https://github.com/umairmoinuddin/imaging-model-tradeoffs) |
-| --- | --- |
-| [![Medical imaging inference benchmark](previews/medical-imaging-inference-benchmark.png)](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark) | [<img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/pneumoniamnist-test-0.png" width="44%" alt="PneumoniaMNIST chest radiograph"> <img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/breastmnist-test-0.png" width="44%" alt="BreastMNIST ultrasound">](https://github.com/umairmoinuddin/imaging-model-tradeoffs) |
-| The same chest X-ray CNN scored 0.960 AUROC internally and 0.571 externally. Inspect the frozen-model comparison and its limitations. | Explore 4,000 CPU measurements across eight model and dataset combinations. Change the latency target to see which models fit. |
-
-| [Clinical quality audit](https://github.com/umairmoinuddin/clinical-quality-audit) | [Medical device replay](https://github.com/umairmoinuddin/medical-device-replay) |
-| --- | --- |
-| [<img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/ward.jpg" width="22%" alt="NIH patient room"> <img src="previews/clinical-quality-audit.png" width="73%" alt="Synthetic ward rates">](https://github.com/umairmoinuddin/clinical-quality-audit) | [![AI-generated bedside monitor and gateway](https://raw.githubusercontent.com/umairmoinuddin/medical-device-replay/main/bedside-monitor.png)](https://github.com/umairmoinuddin/medical-device-replay) |
-| One correction changes a denominator from 100 to 40. See how the SQL handles duplicate submissions and conflicting revisions. | What if an older reading arrives twice after a newer one? Replay five messages to separate delays, duplicates and ordering faults. |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/umairmoinuddin/medical-imaging-inference-benchmark"><strong>Medical imaging inference benchmark</strong></a><br><br>
+<a href="https://github.com/umairmoinuddin/medical-imaging-inference-benchmark"><img src="previews/medical-imaging-inference-benchmark.png" width="100%" alt="Medical imaging inference benchmark"></a>
+<p>The same chest X-ray CNN scored 0.960 AUROC internally and 0.571 externally. Inspect the frozen-model comparison and its limitations.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/umairmoinuddin/imaging-model-tradeoffs"><strong>Imaging model trade-offs</strong></a><br><br>
+<a href="https://github.com/umairmoinuddin/imaging-model-tradeoffs"><img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/pneumoniamnist-test-0.png" width="46%" alt="PneumoniaMNIST chest radiograph"> <img src="https://raw.githubusercontent.com/umairmoinuddin/imaging-model-tradeoffs/main/images/breastmnist-test-0.png" width="46%" alt="BreastMNIST ultrasound"></a>
+<p>Explore 4,000 CPU measurements across eight model and dataset combinations. Change the latency target to see which models fit.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/umairmoinuddin/clinical-quality-audit"><strong>Clinical quality audit</strong></a><br><br>
+<a href="https://github.com/umairmoinuddin/clinical-quality-audit"><img src="https://raw.githubusercontent.com/umairmoinuddin/clinical-quality-audit/main/ward.jpg" width="22%" alt="NIH patient room"> <img src="previews/clinical-quality-audit.png" width="73%" alt="Synthetic ward rates"></a>
+<p>One correction changes a denominator from 100 to 40. See how the SQL handles duplicate submissions and conflicting revisions.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/umairmoinuddin/medical-device-replay"><strong>Medical device replay</strong></a><br><br>
+<a href="https://github.com/umairmoinuddin/medical-device-replay"><img src="https://raw.githubusercontent.com/umairmoinuddin/medical-device-replay/main/bedside-monitor.png" width="100%" alt="AI-generated bedside monitor and gateway"></a>
+<p>What if an older reading arrives twice after a newer one? Replay five messages to separate delays, duplicates and ordering faults.</p>
+</td>
+</tr>
+</table>
 
 *Research only. The radiographs and ultrasound enlarge test image 0 from PneumoniaMNIST and BreastMNIST. [Yang et al. and original data credits](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [NIH patient room](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg) by Diane A. Reid, NCI, public domain. The audit uses fictional counts. The bedside monitor is an AI-generated illustration.*
 
