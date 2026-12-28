@@ -2,17 +2,17 @@
 
 I’m a **Principal Technical Architect at Snowflake** with more than 20 years in enterprise data. I help teams take AI assistants from pilot to production.
 
-I co-built a sales assistant that went live for **2,000+ field reps**, led a security assessment covering **1,500+ AI agents**, and designed a Customer 360 assistant that shares metric definitions with Power BI. [Read the three project stories](#enterprise-ai-work).
+At Snowflake, I led the architecture and built an AI sales assistant with my team. The customer deployed it to **2,000+ field reps**. I also led a security assessment covering **1,500+ AI agents** and designed a Customer 360 assistant that shares metric definitions with Power BI. [Read the three project stories](#enterprise-ai-work).
 
 `Applied AI architecture` · `Forward-deployed engineering` · `Snowflake` · `Evaluation and governance`
 
 ### Enterprise AI work
 
-#### I gave 2,000+ sales reps AI answers limited to their own territory
+#### I built an AI sales assistant that limited 2,000+ reps to their own territory’s accounts
 
 A customer wanted to expand a small pilot to roughly 3,000 reps. When two reps asked “What’s in my pipeline?” the assistant had to give each one an answer limited to their own territory.
 
-I led the architecture and co-built the assistant. I passed each rep’s identity to Snowflake so row access policies could restrict the accounts behind every answer. Before each rollout stage, I required a score above 85% on questions from the field.
+I led the architecture and built the territory-based access controls. I passed each rep’s identity to Snowflake so row access policies could restrict the accounts behind every answer. Before each rollout stage, I required a score above 85% on questions from the field.
 
 The customer launched the assistant for **2,000+ reps**. Responses averaged **about one second** across roughly 32,000 production queries.
 
